@@ -1,3 +1,5 @@
+import matplotlib.pyplot as plt
+import marcela
 #US 3
 def remove_module(selected_modules):
     if len(selected_modules) == 0:
@@ -21,7 +23,6 @@ def remove_module(selected_modules):
             del selected_modules[position_to_delete]
             print(f"Removed: {name_of_selection}")
     print("No modules selected.")
-
 
 
 #------------US 4-------------
@@ -72,12 +73,69 @@ def enter_class_hours(selected_modules, ects_by_name):
         experience_by_name[module] = experience
         print()
     
-     
-
 
 #US 9
-def export_chart():
-    print("US-9 in progress")
+def export_chart(selected_modules):
+    if len(selected_modules) == 0:
+        print("No modules selected. Please add modules with option 2.")
+        return
+    last_week = 2 #ask for week: currently fix, only for test until US-8 is ready
+    week = 0 
+    while week < 1 or week > last_week:
+        answer = input(f"Show progress up to week (1 to {last_week}, Enter for {last_week}): ")
+        if answer == "":
+            week = last_week
+        else:
+            try:
+                week = int(answer)
+            except ValueError:
+                week = 0
+            if week < 1 or week > last_week:
+                print(f"\nInvalid week. Enter a number from 1 to {last_week}.")
+    #create emtpy lists, collects from marcelas calc.
+    names = []
+    planned = []
+    actual = [] 
+    for module in selected_modules:
+        if module in class_hours_by_name:
+            class_hours = class_hours_by_name[module]
+            level = experience_by_name[module]
+            semester = marcela.self_study_per_semester(
+                module, "modules.txt",
+                class_hours * 13, level,
+            )
+            per_week = marcela.self_study_per_week(
+                semester
+            )
+            names.append(module)
+            planned.append(per_week * week)
+            actual.append(5.0)
+    if len(names) == 0:
+        print("No module has complete data yet. Please complete it with option 4.")
+        return
+    #draw chart
+    hours_test = {
+        "planned": planned,
+        "actual": actual,
+    }
+    plt.figure(figsize=(12, 6))
+    plt.grouped_bar(
+        hours_test,
+        tick_labels= names,
+        colors=["green", "blue"],
+    )
+    
+    plt.title(f"Study progress after week {week}")
+    plt.ylabel("Hours")
+    plt.legend()
+    if week < 10:
+        file_name = f"progress_week_0{week}.png"
+    else:
+        file_name = f"progress_week_{week}.png"
+    #and safe chart as file
+    plt.savefig(file_name) #matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html
+    plt.close()
+    print(f"Chart saved as {file_name}")
 
 #Test
 #enter_class_hours(["Mathematics_1", "Statistics_1"], {"Mathematics_1": 3, "Statistics_1": 3})

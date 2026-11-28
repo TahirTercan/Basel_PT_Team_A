@@ -42,7 +42,7 @@ while choice != "0":
     elif choice == "8":
         print("US-8 in progress") #Marine.function US 8
     elif choice == "9":
-        tahir.export_chart()
+        tahir.export_chart(marine.my_modules)
     elif choice == "0":
         print("Good bye\n")
     else:
