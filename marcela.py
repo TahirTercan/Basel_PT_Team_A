@@ -136,7 +136,7 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
         print("No free hours entered. Please enter them first with option 6.")
         return
 
-#step 1:
+#step 1: 
     need_by_module = {} #hours per week to be planned per module
     planned_by_module = {} #hours per week that are already planned per module
 
@@ -151,26 +151,42 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
         print("No module has complete data yet. Please complete it with option 4.")
         return
 
-#step 2:
-print("Weekly study plan:")
-total_free_left = 0
+#step 2: go through the week, day by day, and give each module its hours
+    print("Weekly study plan:")
+    total_free_left = 0                                 #free hours of the whole week that are not used
 
-for day in DAYS_OF_WEEK:
-    free_left = free_hours_by_day[day]
-    modules_today = 0
-    print(f"{day}:", end:"")
+    for day in DAYS_OF_WEEK:
+        free_left = free_hours_by_day[day]              #free hours of this day that are not used yet
+        modules_today = 0                               #how many modules are planned on this day
+        print(f"{day}:", end="")                        #end="" keeps the next print on the same line
 
-    for module in need_by_module:
-        if round_half_up(need_by_module[module]) > 0 and round_half_up(free_left) > 0:
-            hours = need_by_module[module]
-            if free_left < hours:
-                hours = free_left
+        for module in need_by_module:
+            if round_half_up(need_by_module[module]) > 0 and round_half_up(free_left) > 0:
+                hours = need_by_module[module]          #we give the module all the hours it needs...
+                if free_left < hours:
+                    hours = free_left                   #...or only the free hours that are left in the day
 
-            need_by_module[module] -= hours
-            planned_by_module[module] += hours
-            free_left -= hours
+                need_by_module[module] -= hours
+                planned_by_module[module] += hours
+                free_left -= hours
 
-            if modules_today == 0:
-                print("No study planned", end="")
-            print(f", {round_half_up(free_left):.2f} hours remaining.")
-            total_free_left += free_left
+                if modules_today > 0:
+                    print(" and", end="")
+                print(f" {module} {round_half_up(hours):.2f} hours", end="")
+                modules_today += 1
+
+        #these 3 lines are outside of the module loop: they run once per day
+        if modules_today == 0:
+            print(" no study planned", end="")
+        print(f", {round_half_up(free_left):.2f} hours remaining.")
+        total_free_left += free_left
+
+#step 3: totals of the week
+    print("Total planned for the week:")
+    for module in planned_by_module:
+        print(f"{module}: {round_half_up(planned_by_module[module]):.2f} hours")
+        if round_half_up(need_by_module[module]) > 0:   #the module still needs hours that did not fit in the week
+            print(f"{round_half_up(need_by_module[module]):.2f} hours of {module} could not be planned.")
+
+    print(f"Total planned: {round_half_up(sum(planned_by_module.values())):.2f} hours")
+    print(f"Free hours remaining: {round_half_up(total_free_left):.2f} hours")
