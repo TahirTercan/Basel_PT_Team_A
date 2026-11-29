@@ -51,7 +51,7 @@ while choice != "0":
             marine.show_planned_effective_selfstudy(marine.my_modules, "modules.txt", tahir.class_hours_by_name, tahir.experience_by_name)
             marine.save_selfstudy_data(marine.my_modules, tahir.class_hours_by_name, tahir.experience_by_name, marine.semester_selfstudy)
     elif choice == "9":
-        tahir.export_chart(marine.my_modules)
+        tahir.export_chart(marine.my_modules, marine.semester_selfstudy)
     elif choice == "0":
         print("Good bye\n")
     else:

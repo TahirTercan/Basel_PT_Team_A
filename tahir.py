@@ -21,6 +21,9 @@ def remove_module(selected_modules):
             position_to_delete = int(answer) - 1
             name_of_selection = selected_modules[position_to_delete]
             del selected_modules[position_to_delete]
+            if name_of_selection in class_hours_by_name:
+                del class_hours_by_name[name_of_selection]
+                del experience_by_name[name_of_selection]
             print(f"Removed: {name_of_selection}")
     print("No modules selected.")
 
@@ -75,11 +78,14 @@ def enter_class_hours(selected_modules, ects_by_name):
     
 
 #US 9
-def export_chart(selected_modules):
+def export_chart(selected_modules, hours_by_week):
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
         return
-    last_week = 2 #ask for week: currently fix, only for test until US-8 is ready
+    if len(hours_by_week) == 0:
+        print("No weeks recorded yet")
+        return
+    last_week = max(hours_by_week)
     week = 0 
     while week < 1 or week > last_week:
         answer = input(f"Show progress up to week (1 to {last_week}, Enter for {last_week}): ")
@@ -109,7 +115,11 @@ def export_chart(selected_modules):
             )
             names.append(module)
             planned.append(per_week * week)
-            actual.append(5.0)
+            studied = 0
+            for current_week in hours_by_week:
+                if current_week <= week and module in hours_by_week[current_week]:
+                    studied += hours_by_week[current_week][module]
+            actual.append(studied)
     if len(names) == 0:
         print("No module has complete data yet. Please complete it with option 4.")
         return
