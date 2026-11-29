@@ -16,7 +16,7 @@ def round_half_up(value):
 #self-study hours of one module for the whole semester
 def self_study_per_semester(module, module_file, class_hours_semester, experience_level):
     import marine      #this enables me to use load_modules from Marine's file
-    hours_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30
+    hours_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30)
     subject_workload = hours_by_module[module]
     reduction = REDUCTION_BY_LEVEL[experience_level]
     return (subject_workload - class_hours_semester) * (1 - reduction)
@@ -72,6 +72,18 @@ def total_self_study_per_week(selected_modules, module_file, class_hours_by_name
             total_week += self_study_per_week(hours_semester)
 
     return total_week
+
+#self-study hours per week of ALL selected modules with complete data --> needed for US8, returns a dictionary {module: hours per week}
+def self_study_per_week_by_module(selected_modules, module_file, class_hours_by_name, experience_by_name):
+    hours_by_module = {}
+
+    for module in selected_modules:
+        if module in class_hours_by_name and module in experience_by_name:
+            class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES #class hours per semester
+            hours_semester = self_study_per_semester(module, module_file, class_hours, experience_by_name[module])
+            hours_by_module[module] = self_study_per_week(hours_semester)
+
+    return hours_by_module
 
 
 #--------------------------------------------------------------------------------------------------------------------------------
@@ -136,19 +148,15 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
         return
 
 #step 1: 
-    need_by_module = {} #hours per week to be planned per module
+    need_by_module = self_study_per_week_by_module(selected_modules, module_file, class_hours_by_name, experience_by_name) #hours per week to be planned per module
     planned_by_module = {} #hours per week that are already planned per module
-
-    for module in selected_modules:
-        if module in class_hours_by_name and module in experience_by_name:
-            class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES #class hours per semester
-            hours_semester = self_study_per_semester(module, module_file, class_hours, experience_by_name[module])
-            need_by_module[module] = self_study_per_week(hours_semester)
-            planned_by_module[module] = 0
 
     if len(need_by_module) == 0:
         print("No module has complete data yet. Please complete it with option 4.")
         return
+
+    for module in need_by_module:
+        planned_by_module[module] = 0
 
 #step 2: go through the week, day by day, and give each module its hours
     print("Weekly study plan:")
