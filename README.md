@@ -181,6 +181,7 @@ Mathematics_1:3.5”.
 - **However, given** the student enters 0, a week after the last recorded one, or letters, **then** the program shows "Invalid week. Enter a number from 1 to N." and asks again.
 - **However, given** no week is recorded yet, **then** the program shows "No weeks recorded yet." and creates no file.
 - **However, given** no modules are selected, **then** the program shows "No modules selected. Please add modules with option 2." and displays the main menu.
+- **However, given** no selected module has class hours and experience yet, **then** the program shows "No module has complete data yet. Please complete it with option 4." and creates no file.
 
 ---
 **Use cases:**
@@ -242,9 +243,12 @@ The program asks again until the class hours are 0 or more and the class hours p
 	        print("Invalid number.")
 	    else:
 	        print(f"Class hours must be less than the workload of {workload_semester} h.")
-	    hours_per_week = float(input(f"{module} - class hours per week: "))
+	    try:
+            hours_per_week = float(input(f"{module} - class hours per week: "))
+        except ValueError:
+            hours_per_week = -1
 	```
-	This rejects negative numbers and too many class hours.
+	This rejects letters, empty input, negative numbers and too many class hours. Letters and empty input raise a ValueError. The program then sets -1 and the loop asks again.
 
 - **Self study hours (US-5):**
 The program only includes a module in the calculation when both class hours and experience level are given. Otherwise it shows an error message and skips the module:
@@ -323,7 +327,7 @@ The application reads and writes data using files:
 ### Technology
 - Python 3.x
 - Environment: Visual Studio Code (VS Code)
-- One external library for the chart: matplotlib
+- One external library for the chart: matplotlib 3.11 or higher
 
 ### 📂 Repository Structure
 ```text
@@ -341,9 +345,9 @@ Basel_PT_Team_A/
 ### How to Run
 1. Open the repository in **VS Code**
 2. Open the **Terminal**
-3. Install the chart library (only the first time):
+3. Install the chart library, version 3.11 or higher (only the first time):
 	```bash
-	pip3 install matplotlib
+	pip3 install --upgrade matplotlib
 	```
 4. Run:
 	```bash
