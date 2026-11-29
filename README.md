@@ -142,12 +142,31 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - When the option 8 is selected in the main menu, the list of modules from the personalised selection will be displayed.
 - The number of the week and if the self-study is finished for said week will be asked of the student. Only if the studying is done, will the student be able to record how many hours of self-study was done per module for the chosen week.
 - The amount of self-study hours the student should have invested per module per week will be displayed, as well as the previously recorded self-studied hours for the week, allowing the student to compare the two and see if the invested time was sufficient or not.
-- After each recording, the program writes the file study_log.txt in the project folder: one line per selected module in the format “module;Name;class hours;level” and one line per recorded week and module in the format “week;N;Name;planned;actual”, e.g. “week;1;Mathematics_1;3.5;2.0”.
-- At program start, the file is read and the message “Loaded M module(s) and W week(s).” is displayed, so the student does not have to select the modules again.
+- After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised modules selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. In the format:"  
+Your selected modules are:  
+modules  
+The class hours are:  
+module:class hours  
+Your experience lever are:  
+module:experience  
+Your effective recorded self-study hours are:  
+Week: nb of week  
+module:hours"   
+E.g.:“  
+Your selected modules are:  
+Mathematics_1  
+The class hours are:  
+Mathematics_1: 1.5  
+Your experience lever are:  
+Mathematics_1:2  
+Your effective recorded self-study hours are:  
+Week: 1  
+Mathematics_1:3.5”.
+- At program start, the file is read and the message “Previous recording successfully loaded.” is displayed, so the student does not have to select the modules again.
 - If a week is recorded a second time, the new value replaces the old one. There is one value per module and week.
-- **Given** the personalised selection of module is 1 Mathematics_1 and the student selected intermediate experience in the module, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours invested for week 1 were insufficent.
+- **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours that should have been invested for week 1 were 3.53.
 - **However, given** no modules were selected, **then** the program will show the error message "No modules selected, please add modules with option 2 in the main menu.".
-- **However, given** study_log.txt does not exist at start, **then** the message “No saved data found. Please run through the program until at least option 7 of the main menu to save.” is displayed and the program starts with an empty selection.
+- **However, given** selfstudy_records.txt does not exist at the start of the program, **then** the message “No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.” is displayed and the program starts with an empty selection.
 
 ---
 #### US-9: Export bar chart from beginning of semester until given week
