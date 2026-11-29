@@ -16,9 +16,8 @@ def round_half_up(value):
 #self-study hours of one module for the whole semester
 def self_study_per_semester(module, module_file, class_hours_semester, experience_level):
     import marine      #this enables me to use load_modules from Marine's file
-    ects_by_name, description_by_name, module_name, skipped_line = marine.load_modules(module_file)  #function from Marine's file
-    ects = ects_by_name[module] #ects are stored as int in the dictionary
-    subject_workload = HOURS_PER_ECTS * ects
+    hours_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30
+    subject_workload = hours_by_module[module]
     reduction = REDUCTION_BY_LEVEL[experience_level]
     return (subject_workload - class_hours_semester) * (1 - reduction)
 
