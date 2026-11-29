@@ -2,6 +2,12 @@ import tahir
 import marine
 import marcela
 
+try :
+    (marine.my_modules, tahir.class_hours_by_name, tahir.experience_by_name, marine.semester_selfstudy)=marine.load_selfstudy_data()
+    print("Previous recording successfully loaded.")
+except FileNotFoundError:
+    print("No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.")
+
 MENU = (
     "1 Show module list",
     "2 Add modules",
@@ -22,7 +28,7 @@ while choice != "0":
     print("\nMain Menu - select an option")
     for option in MENU:
         print(option)
-    choice = input("\nChoose an option or 0 to exit: ")
+    choice = input("\nChoose an option or 0 to exit: ").strip()
     print()
     if choice == "1":   #US-1(Marine)
         marine.show_modules_info("modules.txt")
@@ -40,7 +46,10 @@ while choice != "0":
     elif choice == "7":
         marcela.create_study_plan(marine.my_modules, "modules.txt", tahir.class_hours_by_name, tahir.experience_by_name, free_hours_by_day)
     elif choice == "8":
-        print("US-8 in progress") #Marine.function US 8
+        marine.show_selected_modules(marine.my_modules)
+        if len(marine.my_modules)!=0:
+            marine.show_planned_effective_selfstudy(marine.my_modules, "modules.txt", tahir.class_hours_by_name, tahir.experience_by_name)
+            marine.save_selfstudy_data(marine.my_modules, tahir.class_hours_by_name, tahir.experience_by_name, marine.semester_selfstudy)
     elif choice == "9":
         tahir.export_chart(marine.my_modules)
     elif choice == "0":
