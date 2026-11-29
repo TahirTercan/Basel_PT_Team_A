@@ -30,9 +30,9 @@ while choice != "0":
         print(option)
     choice = input("\nChoose an option or 0 to exit: ").strip()
     print()
-    if choice == "1":   #US-1(Marine)
+    if choice == "1":
         marine.show_modules_info("modules.txt")
-    elif choice == "2":    #US-2(Marine)
+    elif choice == "2":
         marine.select_modules("modules.txt")
     elif choice == "3":
         tahir.remove_module(marine.my_modules)
