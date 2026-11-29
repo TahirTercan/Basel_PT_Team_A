@@ -151,4 +151,26 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
         print("No module has complete data yet. Please complete it with option 4.")
         return
 
-    print(need_by_module) #test step 1
+#step 2:
+print("Weekly study plan:")
+total_free_left = 0
+
+for day in DAYS_OF_WEEK:
+    free_left = free_hours_by_day[day]
+    modules_today = 0
+    print(f"{day}:", end:"")
+
+    for module in need_by_module:
+        if round_half_up(need_by_module[module]) > 0 and round_half_up(free_left) > 0:
+            hours = need_by_module[module]
+            if free_left < hours:
+                hours = free_left
+
+            need_by_module[module] -= hours
+            planned_by_module[module] += hours
+            free_left -= hours
+
+            if modules_today == 0:
+                print("No study planned", end="")
+            print(f", {round_half_up(free_left):.2f} hours remaining.")
+            total_free_left += free_left
