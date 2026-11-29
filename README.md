@@ -252,6 +252,25 @@ else:
 		hours = value
 ```
 This rejects letter, special characters, a comma (eg: 1,5), empty input, negative numbers, numbers > 24 and numbers that are not a multiple of 0.5 (eg: 2.25)
+
+- **Weekly study plan (US-7):**
+The program only creates the plan when modules are selected, the free hours are entered and at least one module has complete data. Otherwise it shows an error message and returns to the main menu:
+
+```python
+if len(selected_modules) == 0:
+	print("No modules selected. Please add modules with option 2.")
+	return
+
+if len(free_hours_by_day) == 0:
+	print("No free hours entered. Please enter them first with option 6.")
+	return
+
+if len(need_by_module) == 0:
+	print("No module has complete data yet. Please complete it with option 4.")
+	return
+```
+This presents the plan from being created without modules, free hours or complete module data.
+
 ---
 
 ---
