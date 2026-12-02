@@ -1,7 +1,7 @@
 #constants (for all User stories)
 HOURS_PER_ECTS = 30 #1 ECTS = 30 hours of work
-WEEKS_FOR_SELF_STUDY = 14
-WEEKS_FOR_LECTURES = 13
+WEEKS_FOR_SELF_STUDY = 14 #there are 14 weeks in a semester for self study
+WEEKS_FOR_LECTURES = 13 #there are 13 weeks on lectures in a semester = class hours * 13
 REDUCTION_BY_LEVEL = {1: 0.0, 2: 0.30, 3: 0.60} #experience level: reduction of the self-study hours
 EXPERIENCE_NAMES = {1: "No previous experience", 2: "Intermediate experience", 3: "High experience"}
 DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -15,11 +15,13 @@ def round_half_up(value):
 
 #self-study hours of one module for the whole semester
 def self_study_per_semester(module, module_file, class_hours_semester, experience_level):
-    import marine      #this enables me to use load_modules from Marine's file
+    import marine      #this enables me to use hours_per_modules from Marine's file
     workload_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30)
     subject_workload = workload_by_module[module] #total hours of this module
+    self_study_hours = subject_workload - class_hours_semester
     reduction = REDUCTION_BY_LEVEL[experience_level]
-    return (subject_workload - class_hours_semester) * (1 - reduction)
+
+    return self_study_hours * (1 - reduction)
 
 #self-study hours of one module for one week
 def self_study_per_week(hours_semester):
