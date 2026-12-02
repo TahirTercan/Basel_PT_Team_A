@@ -120,10 +120,10 @@ def enter_free_hours(total_self_study_week):
         free_hours_by_day[day] = hours
         total_free += hours
 
-    print("Free hours per day:")
+    print("\nFree hours per day:")
     for day in DAYS_OF_WEEK:
         print(f"{day}: {round_half_up(free_hours_by_day[day]):.2f} hours")
-    print(f"Total free time: {round_half_up(total_free):.2f} hours per week")
+    print(f"\nTotal free time: {round_half_up(total_free):.2f} hours per week")
 
     if total_self_study_week == 0:
         print("No self-study total available. Please complete the module data first with option 4.")
@@ -190,11 +190,11 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
         total_free_left += free_left
 
 #step 3: totals of the week
-    print("Total planned for the week:")
+    print("\nTotal planned for the week:")
     for module in planned_by_module:
         print(f"{module}: {round_half_up(planned_by_module[module]):.2f} hours")
         if round_half_up(need_by_module[module]) > 0:   #the module still needs hours that did not fit in the week
             print(f"{round_half_up(need_by_module[module]):.2f} hours of {module} could not be planned.")
 
-    print(f"Total planned: {round_half_up(sum(planned_by_module.values())):.2f} hours")
+    print(f"\nTotal planned: {round_half_up(sum(planned_by_module.values())):.2f} hours")
     print(f"Free hours remaining: {round_half_up(total_free_left):.2f} hours")

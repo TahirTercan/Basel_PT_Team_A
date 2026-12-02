@@ -6,8 +6,9 @@ import marcela
 try :
     (marine.my_modules, tahir.class_hours_by_name, tahir.experience_by_name, marine.semester_selfstudy) = marine.load_selfstudy_data()
     print("\nPrevious recording successfully loaded.")
+    print("You can now directly select option 6.")
 except FileNotFoundError:
-    print("\nNo previous recording was found. You are starting a new session.)")
+    print("\nNo previous recording was found. You are starting a new session.")
     print("Please run through the program until at least option 8 of the main menu to save.")
 
 
