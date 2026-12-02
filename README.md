@@ -122,18 +122,20 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - A day with no hours planned will be displayed as "no study planned", together with its remaining free hours.
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the plan is calculated from the unrounded values.
 - **Given** Math needs 3.53 hours per week (3 ECTS, 19.50 hours of class, intermediate experience) and Programming needs 10.07 hours per week (6 ECTS, 39.00 hours of class, no previous experience), **when** the student has 17.50 free hours per week (2.5 hours from Monday to Friday, 3 hours on Saturday and 2 hours on Sunday), **then** the program will display the following plan:
-  - Monday: Math 2.50 h, 0.00 h remaining.
-  - Tuesday: Math 1.03 h and Programming 1.47 h, 0.00 h remaining.
-  - Wednesday, Thursday and Friday: Programming 2.50 h each, 0.00 h remaining.
-  - Saturday: Programming 1.11 h, 1.89 h remaining.
-  - Sunday: no study planned, 2.00 h remaining.
-  - Total planned: 13.60 h (Math 3.53 h, Programming 10.07 h), with 3.90 free hours remaining.
+  - Monday: Math 2.50 hours, 0.00 hours remaining.
+  - Tuesday: Math 1.03 hours and Programming 1.47 hours, 0.00 hours remaining.
+  - Wednesday, Thursday and Friday: Programming 2.50 hours each, 0.00 hours remaining.
+  - Saturday: Programming 1.11 hours, 1.89 hours remaining.
+  - Sunday: no study planned, 2.00 hours remaining.
+  - Total planned: 13.60 hours (Math 3.53 hours, Programming 10.07 hours)
+  - Free hours remaining: 3.90 free hours remaining.
 - **Given** the same modules, **when** the student has 1 free hour from Monday to Friday and 0 hours on Saturday and Sunday, **then** the program will display the following plan:
-  - Monday, Tuesday and Wednesday: Math 1.00 h each, 0.00 h remaining.
-  - Thursday: Math 0.53 h and Programming 0.47 h, 0.00 h remaining.
-  - Friday: Programming 1.00 h, 0.00 h remaining.
-  - Saturday and Sunday: no study planned, 0.00 h remaining.
-  - Total planned: 5.00 h (Math 3.53 h, Programming 1.47 h), and 8.60 h of Programming could not be planned.
+  - Monday, Tuesday and Wednesday: Math 1.00 hours each, 0.00 hours remaining.
+  - Thursday: Math 0.53 hours and Programming 0.47 hours, 0.00 hours remaining.
+  - Friday: Programming 1.00 hours, 0.00 hours remaining.
+  - Saturday and Sunday: no study planned, 0.00 hours remaining.
+  - Total planned: 5.00 hours (Math 3.53 h, Programming 1.47 hours)
+  - Free hours remaining: 0.00 hours (8.60 hours of Programming could not be planned)
 
 ---
 #### US-8: Record weekly studied hours

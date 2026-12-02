@@ -184,9 +184,8 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
                 print(f" {module} {round_half_up(hours):.2f} hours", end="")
                 modules_today += 1
 
-        #these 3 lines are outside of the module loop: they run once per day
         if modules_today == 0:
-            print(" no study planned", end="")
+            print("No study planned", end="")
         print(f", {round_half_up(free_left):.2f} hours remaining.")
         total_free_left += free_left
 
