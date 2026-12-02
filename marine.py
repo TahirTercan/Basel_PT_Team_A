@@ -154,10 +154,10 @@ def record_effective_selfstudy(selected_module):
                 if finished!="yes" and finished!="no":
                     print("Invalid answer. Please answer only by yes or no.") 
             if finished=="no":
-                print(f"Come back to record your hours when you are finished with your self-study for week {week_to_record}.")
+                print(f"\nCome back to record your hours when you are finished with your self-study for week {week_to_record}.")
                 continue_recorded=False
             elif finished=="yes":
-                print("Good job! Let's record your self-study hours.\n")
+                print("\nGood job! Let's record your self-study hours.\n")
                 recorded_weekly_hours={}
                 for module in selected_module:
                     good_answer=False
@@ -180,12 +180,13 @@ def show_planned_effective_selfstudy(selected_module, module_file, class_hours_b
     week_to_record, semester_selfstudy=record_effective_selfstudy(selected_module)
     supposed_selfstudy=marcela.self_study_per_week_by_module(selected_module, module_file, class_hours_by_name, experience_by_name)
     for week, recorded_weekly_hours in semester_selfstudy.items():
-        print(f"\nHere are your data for week {week}:")
+        print(f"\nHere is your recording for week {week}:")
         for module in recorded_weekly_hours:
             effective=marcela.round_half_up(recorded_weekly_hours[module])
             if module in supposed_selfstudy:
                 supposed=marcela.round_half_up(supposed_selfstudy[module])
                 print(f"For {module}, you were supposed to invest {supposed:.2f}hours of self study and you effectively invested {effective:.2f}hours.")
+        print(f"\nYour self-study record was created !")
 
 #creating outfile to save data
 def save_selfstudy_data(selected_module, class_hours_by_name, experience_by_name, semester_selfstudy):
@@ -206,7 +207,7 @@ def save_selfstudy_data(selected_module, class_hours_by_name, experience_by_name
 
         outfile.write("\nYour effective recorded self-study hours are:\n")
         for week, recorded_weekly_hours in semester_selfstudy.items():
-            outfile.write(f"Week: {week}\n")
+            outfile.write(f"\nWeek:{week}\n")
             for module, hours in recorded_weekly_hours.items():
                 if module in selected_module:
                     outfile.write(f"{module}: {hours}\n")
