@@ -90,9 +90,10 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - The program will display the total self-study hours per week across all selected modules, so the student can plan the whole week realistically.
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the totals are calculated from the unrounded values.
 - "No previous experience" is an explicit option (0%) and is different from not having entered any experience level.
-- **Given** Math represents 3 ECTS and 19.50 hours of class, **when** the student selects intermediate experience, **then** the program will display 49.35 hours of self-study per semester and 3.53 hours per week.
+- **Given** Math represents 3 ECTS and 19.50 hours of class per semester (1.5 per week), **when** the student selects intermediate experience, **then** the program will display 49.35 hours of self-study per semester and 3.53 hours per week.
 - **Given** the personalised selection contains Math (3 ECTS, 19.50 hours of class, intermediate experience) and Programming (6 ECTS, 39.00 hours of class, no previous experience), **when** the student views the self-study hours, **then** the program will display 49.35 hours per semester and 3.53 hours per week for Math, 141.00 hours per semester and 10.07 hours per week for Programming, and a total of 190.35 hours per semester and 13.60 hours per week.
-- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will ask the student to complete the data for that module in the "Enter class hours and experience" option (US-4), and the module will not be included in the totals.
+- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will display a message asking the student to complete option 4 "Data missing. Please complete it with option 4", and the module will not be included in the totals.
+- **However**, **given** no modules are selected, **then** the program will display a message asking the student to add modules first (option 2)
 
 ---
 #### US-6: Enter Weekly availability to assess self-study time
@@ -107,7 +108,7 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - **Given** the total self-study is 13.60 hours per week (Math with intermediate experience and Programming with no previous experience, as in US-5), **when** the student enters 2 free hours from Monday to Friday, 4 hours on Saturday and 3.5 hours on Sunday, **then** the total free time is 17.50 hours and the program will display that the free time is enough, with 3.90 hours left over.
 - **Given** the total self-study is 13.60 hours per week, **when** the student enters 1 free hour from Monday to Friday and 0 hours on Saturday and Sunday, **then** the total free time is 5.00 hours and the program will display that the free time is not enough, with 8.60 hours missing.
 - **However**, **given** a student enters a negative number, a number higher than 24, a number that is not a multiple of 0.5 (e.g. 2.25), or a non-numeric or empty value (e.g. "abc"), **then** the program will display an error message and ask the student to enter the value again, without moving on to the next day.
-- **However**, **given** there is no self-study total available from US-5 (no module has its class hours and experience level completed), **then** the program will display the free hours but will not make the comparison, and will ask the student to complete the module data first (US-4).
+- **However**, **given** there is no self-study total available from US-5 (no module has its class hours and experience level completed), **then** the program will display a message asking the student to complete the module data first with option 4.
 
 ---
 #### US-7: Generate a Personalised Weekly Study Plan
