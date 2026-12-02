@@ -32,8 +32,8 @@ def show_modules_info(module_file):
     ects_by_name, description_by_name, module_name, skipped_line = load_modules(module_file)
     if skipped_line>0:                               
         print(f"Skipping {skipped_line} invalid lines")    #shows the number of invalid lines in the txt file
+    print("\nBSc Business Information Technology - Semester 1 : Assessment modules\n")
     for n in range(len(module_name)):
-        print("\nBSc Business Information Technology - Semester 1 : Assessment modules")
         print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS : {description_by_name[module_name[n]]}")
 
 
@@ -199,7 +199,7 @@ def show_planned_effective_selfstudy(selected_module, module_file, class_hours_b
             effective = marcela.round_half_up(recorded_weekly_hours[module])
             if module in supposed_selfstudy:
                 supposed = marcela.round_half_up(supposed_selfstudy[module])
-                print(f"For {module}, you were supposed to invest {supposed:.2f}hours of self study and you effectively invested {effective:.2f}hours.")
+                print(f"For {module}, you were supposed to invest {supposed:.2f} hours of self study and you effectively invested {effective:.2f} hours.")
         print(f"\nYour self-study record was created !")
 
 

@@ -276,45 +276,45 @@ The program asks again until the class hours are 0 or more and the class hours p
 - **Self study hours (US-5):**
 The program only includes a module in the calculation when both class hours and experience level are given. Otherwise it shows an error message and skips the module:
 
-```python
-if module not in class_hours_by_name or module not in experience_by_name:
-	print(f"{module}: data missing. Please complete it with option 4.")
-	continue
-```
+	```python
+	if module not in class_hours_by_name or module not in experience_by_name:
+		print(f"{module}: data missing. Please complete it with option 4.")
+		continue
+	```
 This skips modules with missing data, so they are not counted in the totals.
 
 - **Free hours (US-6):**
 The program asks again for the same day until the free hours are a number between 0 and 24, in steps of 0.5:
 
-```python
-try:
-	value = float(answer)
-except ValueError:
-	print("Invalid number.")
-else:
-	if value < 0 or value > 24 or value % 0.5 != 0:
-		print("Free hours must be between 0 and 24, in steps of 0.5.")
+	```python
+	try:
+		value = float(answer)
+	except ValueError:
+		print("Invalid number.")
 	else:
-		hours = value
-```
+		if value < 0 or value > 24 or value % 0.5 != 0:
+			print("Free hours must be between 0 and 24, in steps of 0.5.")
+		else:
+			hours = value
+	```
 This rejects letter, special characters, a comma (eg: 1,5), empty input, negative numbers, numbers > 24 and numbers that are not a multiple of 0.5 (eg: 2.25)
 
 - **Weekly study plan (US-7):**
 The program only creates the plan when modules are selected, the free hours are entered and at least one module has complete data. Otherwise it shows an error message and returns to the main menu:
 
-```python
-if len(selected_modules) == 0:
-	print("No modules selected. Please add modules with option 2.")
-	return
+	```python
+	if len(selected_modules) == 0:
+		print("No modules selected. Please add modules with option 2.")
+		return
 
-if len(free_hours_by_day) == 0:
-	print("No free hours entered. Please enter them first with option 6.")
-	return
+	if len(free_hours_by_day) == 0:
+		print("No free hours entered. Please enter them first with option 6.")
+		return
 
-if len(need_by_module) == 0:
-	print("No module has complete data yet. Please complete it with option 4.")
-	return
-```
+	if len(need_by_module) == 0:
+		print("No module has complete data yet. Please complete it with option 4.")
+		return
+	```
 This presents the plan from being created without modules, free hours or complete module data.
 
 - **Record self-study hours (US-8):**
@@ -328,10 +328,6 @@ The program asks for which week the user wants to record self-study hours.
         continue
 	```
 	This tries for an input that would present an error, here an input that would not be a integer, allowing the program to reject an invalid input.
----
-
----
-
 
 
 ### 3. File Processing
