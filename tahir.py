@@ -125,8 +125,8 @@ def export_chart(selected_modules, hours_by_week):
         return
     #draw chart
     chart_hours = {
-        "planned": planned,
-        "actual": actual,
+        "Planned": planned,
+        "Effective": actual,
     }
     plt.figure(figsize=(12, 6))
     plt.grouped_bar(

@@ -10,7 +10,7 @@ lectures (where) resulting in too little time for self-study and fall behind (wh
 
 **Scenario**
 
-Study Planner solves the part of the problem where the weekly self-study hours are worked out and distributed: a student selects the modules of the semester, enters the class hours and the experience level and the free hours of the week, and gets the self-study hours per module and a study plan for the week. Every week, the student records the hours actually studied and can export a chart that compares the planned and the actual hours from the beginning of the semester until a chosen week.
+Study Planner solves the part of the problem where the weekly self-study hours are worked out and distributed: a student selects the modules of the semester, enters the class hours and the experience level and the free hours of the week, and gets the self-study hours per module and a study plan for the week. Every week, the student records the hours actually studied and can export a chart that compares the planned and the effective hours from the beginning of the semester until a chosen week.
 
 ### 👤 User Roles
 
@@ -183,14 +183,14 @@ E.g.:“
 
 ---
 #### US-9: Export bar chart from beginning of semester until given week
-**As a** student, **I want** to export a bar chart of my planned and actual study hours per module from the beginning of the semester until a given week, **so that** I can see directly in which module I am behind.
+**As a** student, **I want** to export a bar chart of my planned and effective study hours per module from the beginning of the semester until a given week, **so that** I can see directly in which module I am behind.
 
 **Acceptance criteria**
 - When option 9 is selected in the main menu, the program asks "Show progress up to week (1 to N, Enter for N):", where N is the last week recorded in US-8. An empty input means week N. The entered week is called W below.
 - For each selected module, the chart compares the planned hours (hours per week from US-5 times W) with the hours recorded in US-8 for the weeks 1 to W. A week without a record counts as 0 hours.
-- The chart shows two bars per module, planned in green and actual in blue, with the title "Study progress after week W", the module names on the x-axis and "Hours" on the y-axis.
+- The chart shows two bars per module, Planned in green and Effective in blue, with the title "Study progress after week W", the module names on the x-axis and "Hours" on the y-axis.
 - The program saves the chart as "progress_week_WW.png" in the project folder (W as two digits, an existing file is replaced) and shows "Chart saved as progress_week_WW.png".
-- **Given** Mathematics_1 and Statistics_1 are selected, Statistics_1 needs 4.80 hours per week and the student recorded 3.0 hours in week 1 and 4.0 hours in week 2 for it, **when** the student enters 2, **then** the file "progress_week_02.png" shows both modules, Statistics_1 with 9.61 h planned and 7.00 h actual, and the program shows "Chart saved as progress_week_02.png".
+- **Given** Mathematics_1 and Statistics_1 are selected, Statistics_1 needs 4.80 hours per week and the student recorded 3.0 hours in week 1 and 4.0 hours in week 2 for it, **when** the student enters 2, **then** the file "progress_week_02.png" shows both modules, Statistics_1 with 9.61 h planned and 7.00 h effective, and the program shows "Chart saved as progress_week_02.png".
 - **However, given** the student enters 0, a week after the last recorded one, or letters, **then** the program shows "Invalid week. Enter a number from 1 to N." and asks again.
 - **However, given** no week is recorded yet, **then** the program shows "No weeks recorded yet." and creates no file.
 - **However, given** no modules are selected, **then** the program shows "No modules selected. Please add modules with option 2." and displays the main menu.
