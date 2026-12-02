@@ -1,5 +1,8 @@
 import marcela
-##functions
+
+#---------------------------------------------------------------------------------------------
+# US-1 : showing the modules
+
 #creating dictionary for module-ects + module-description + module list
 def load_modules(module_file):
      ects_by_name={}
@@ -23,16 +26,14 @@ def load_modules(module_file):
      except(FileNotFoundError):
          print("The file does not exist.")
 
-#---------------------------------------------------------------------------------------------
-# US-1 : showing the modules
-
+#showing the modules
 def show_modules_info(module_file):
     ects_by_name, description_by_name, module_name, skipped_line=load_modules(module_file)
     if skipped_line>0:                               
         print(f"Skipping {skipped_line} invalid lines")    #shows the number of invalid lines in the txt file
     for n in range(len(module_name)):
-        print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS : {description_by_name[module_name[n]]} ")
-
+        print("\nBSc Business Information Technology - Semester 1 : Assessment modules")
+        print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS : {description_by_name[module_name[n]]}")
 
 #---------------------------------------------------------------------------------------------
 # US-2 : add module to selection and show overall hours to invest
@@ -99,6 +100,7 @@ def select_modules(module_file):
 
 #---------------------------------------------------------------------------------------------
 # US-8 : Record weekly self study hours and save output file
+
 #showing personalised module selection
 def show_selected_modules(modules):
     if len(modules)==0:
@@ -106,6 +108,7 @@ def show_selected_modules(modules):
     else :
         print(f"Your personalised module selection is: {modules}")
 
+#weeks in the semester with associated dates
 semester_weeks={1:"14/09-20/09",
                 2:"21/09-27/09",
                 3:"28/09-04/10",
@@ -138,7 +141,7 @@ def record_effective_selfstudy(selected_module):
         try:
             week_to_record=int(input("For which week would you like to record your effective self-study hours? (type in only the week number) ").strip())
         except ValueError:
-            print(f"Invalid week number, please enter a whole number between {min(semester_weeks)} and {max(semester_weeks)}.")
+            print(f"\nInvalid week number, please enter a whole number between {min(semester_weeks)} and {max(semester_weeks)}.")
             week_to_record=-1
             continue
 
@@ -166,6 +169,8 @@ def record_effective_selfstudy(selected_module):
                             hours=float(input(f"How many hours of self-study would you like to record for {module} for week {week_to_record}? (please enter only up to 2 decimals) ").strip().replace(",","."))
                             if hours<0:
                                 print("Your self-study time cannot be negative.")
+                            if hours>168:
+                                print("That's more hours than there are in a week, are you sure you haven't made a typo?.")
                             else:
                                 recorded_weekly_hours[module]=round(hours,2)
                                 good_answer=True
@@ -179,7 +184,7 @@ def record_effective_selfstudy(selected_module):
 def show_planned_effective_selfstudy(selected_module, module_file, class_hours_by_name, experience_by_name):
     week_to_record, semester_selfstudy=record_effective_selfstudy(selected_module)
     supposed_selfstudy=marcela.self_study_per_week_by_module(selected_module, module_file, class_hours_by_name, experience_by_name)
-    for week, recorded_weekly_hours in semester_selfstudy.items():
+    for week, recorded_weekly_hours in sorted(semester_selfstudy.items()):
         print(f"\nHere is your recording for week {week}:")
         for module in recorded_weekly_hours:
             effective=marcela.round_half_up(recorded_weekly_hours[module])
@@ -205,9 +210,9 @@ def save_selfstudy_data(selected_module, class_hours_by_name, experience_by_name
             if module in experience_by_name:
                 outfile.write(f"{module}: {experience_by_name[module]}\n")
 
-        outfile.write("\nYour effective recorded self-study hours are:\n")
+        outfile.write("\n\nYour effective recorded self-study hours are:\n")
         for week, recorded_weekly_hours in semester_selfstudy.items():
-            outfile.write(f"\nWeek:{week}\n")
+            outfile.write(f"\nWeek: {week}\n")
             for module, hours in recorded_weekly_hours.items():
                 if module in selected_module:
                     outfile.write(f"{module}: {hours}\n")
