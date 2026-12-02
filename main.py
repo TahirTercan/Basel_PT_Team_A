@@ -30,9 +30,9 @@ while choice != "0":
         print(option)
     choice = input("\nChoose an option or 0 to exit: ").strip()
     print()
-    if choice == "1":   #US-1(Marine)
+    if choice == "1":
         marine.show_modules_info("modules.txt")
-    elif choice == "2":    #US-2(Marine)
+    elif choice == "2":
         marine.select_modules("modules.txt")
     elif choice == "3":
         tahir.remove_module(marine.my_modules)
@@ -51,7 +51,7 @@ while choice != "0":
             marine.show_planned_effective_selfstudy(marine.my_modules, "modules.txt", tahir.class_hours_by_name, tahir.experience_by_name)
             marine.save_selfstudy_data(marine.my_modules, tahir.class_hours_by_name, tahir.experience_by_name, marine.semester_selfstudy)
     elif choice == "9":
-        tahir.export_chart(marine.my_modules)
+        tahir.export_chart(marine.my_modules, marine.semester_selfstudy)
     elif choice == "0":
         print("Good bye\n")
     else:

@@ -21,6 +21,9 @@ def remove_module(selected_modules):
             position_to_delete = int(answer) - 1
             name_of_selection = selected_modules[position_to_delete]
             del selected_modules[position_to_delete]
+            if name_of_selection in class_hours_by_name:
+                del class_hours_by_name[name_of_selection]
+                del experience_by_name[name_of_selection]
             print(f"Removed: {name_of_selection}")
     print("No modules selected.")
 
@@ -41,7 +44,7 @@ def enter_class_hours(selected_modules, ects_by_name):
             hours_per_week = float(input(f"{module} - class hours per week: "))
         except ValueError:
             hours_per_week = -1
-        while hours_per_week < 0 or hours_per_week * 13 >= workload_semester: #solange die Std negativ sind oder mehr als workload
+        while hours_per_week < 0 or hours_per_week * 13 >= workload_semester: #repeat while hours are negative or too high
             if hours_per_week < 0:
                 print("Invalid number.")
             else: 
@@ -75,11 +78,14 @@ def enter_class_hours(selected_modules, ects_by_name):
     
 
 #US 9
-def export_chart(selected_modules):
+def export_chart(selected_modules, hours_by_week):
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
         return
-    last_week = 2 #ask for week: currently fix, only for test until US-8 is ready
+    if len(hours_by_week) == 0:
+        print("No weeks recorded yet.")
+        return
+    last_week = max(hours_by_week)
     week = 0 
     while week < 1 or week > last_week:
         answer = input(f"Show progress up to week (1 to {last_week}, Enter for {last_week}): ")
@@ -92,7 +98,7 @@ def export_chart(selected_modules):
                 week = 0
             if week < 1 or week > last_week:
                 print(f"\nInvalid week. Enter a number from 1 to {last_week}.")
-    #create emtpy lists, collects from marcelas calc.
+    #empty lists, filled in the loop below
     names = []
     planned = []
     actual = [] 
@@ -109,18 +115,22 @@ def export_chart(selected_modules):
             )
             names.append(module)
             planned.append(per_week * week)
-            actual.append(5.0)
+            studied = 0
+            for current_week in hours_by_week:
+                if current_week <= week and module in hours_by_week[current_week]:
+                    studied += hours_by_week[current_week][module]
+            actual.append(studied)
     if len(names) == 0:
         print("No module has complete data yet. Please complete it with option 4.")
         return
     #draw chart
-    hours_test = {
+    chart_hours = {
         "planned": planned,
         "actual": actual,
     }
     plt.figure(figsize=(12, 6))
     plt.grouped_bar(
-        hours_test,
+        chart_hours,
         tick_labels= names,
         colors=["green", "blue"],
     )
@@ -132,13 +142,8 @@ def export_chart(selected_modules):
         file_name = f"progress_week_0{week}.png"
     else:
         file_name = f"progress_week_{week}.png"
-    #and safe chart as file
+    #safe chart as file
     plt.savefig(file_name) #matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.savefig.html
     plt.close()
     print(f"Chart saved as {file_name}")
 
-#Test
-#enter_class_hours(["Mathematics_1", "Statistics_1"], {"Mathematics_1": 3, "Statistics_1": 3})
-
-#print(class_hours_by_name)
-#print(experience_by_name)
