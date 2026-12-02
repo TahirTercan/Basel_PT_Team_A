@@ -90,10 +90,9 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - The program will display the total self-study hours per week across all selected modules, so the student can plan the whole week realistically.
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the totals are calculated from the unrounded values.
 - "No previous experience" is an explicit option (0%) and is different from not having entered any experience level.
-- **Given** Math represents 3 ECTS and 19.50 hours of class per semester (1.5 per week), **when** the student selects intermediate experience, **then** the program will display 49.35 hours of self-study per semester and 3.53 hours per week.
+- **Given** Math represents 3 ECTS and 19.50 hours of class, **when** the student selects intermediate experience, **then** the program will display 49.35 hours of self-study per semester and 3.53 hours per week.
 - **Given** the personalised selection contains Math (3 ECTS, 19.50 hours of class, intermediate experience) and Programming (6 ECTS, 39.00 hours of class, no previous experience), **when** the student views the self-study hours, **then** the program will display 49.35 hours per semester and 3.53 hours per week for Math, 141.00 hours per semester and 10.07 hours per week for Programming, and a total of 190.35 hours per semester and 13.60 hours per week.
-- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will display a message asking the student to complete option 4 "Data missing. Please complete it with option 4", and the module will not be included in the totals.
-- **However**, **given** no modules are selected, **then** the program will display a message asking the student to add modules first (option 2)
+- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will ask the student to complete the data for that module in the "Enter class hours and experience" option (US-4), and the module will not be included in the totals.
 
 ---
 #### US-6: Enter Weekly availability to assess self-study time
@@ -108,7 +107,7 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - **Given** the total self-study is 13.60 hours per week (Math with intermediate experience and Programming with no previous experience, as in US-5), **when** the student enters 2 free hours from Monday to Friday, 4 hours on Saturday and 3.5 hours on Sunday, **then** the total free time is 17.50 hours and the program will display that the free time is enough, with 3.90 hours left over.
 - **Given** the total self-study is 13.60 hours per week, **when** the student enters 1 free hour from Monday to Friday and 0 hours on Saturday and Sunday, **then** the total free time is 5.00 hours and the program will display that the free time is not enough, with 8.60 hours missing.
 - **However**, **given** a student enters a negative number, a number higher than 24, a number that is not a multiple of 0.5 (e.g. 2.25), or a non-numeric or empty value (e.g. "abc"), **then** the program will display an error message and ask the student to enter the value again, without moving on to the next day.
-- **However**, **given** there is no self-study total available from US-5 (no module has its class hours and experience level completed), **then** the program will display a message asking the student to complete the module data first with option 4.
+- **However**, **given** there is no self-study total available from US-5 (no module has its class hours and experience level completed), **then** the program will display the free hours but will not make the comparison, and will ask the student to complete the module data first (US-4).
 
 ---
 #### US-7: Generate a Personalised Weekly Study Plan
@@ -122,20 +121,18 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - A day with no hours planned will be displayed as "no study planned", together with its remaining free hours.
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the plan is calculated from the unrounded values.
 - **Given** Math needs 3.53 hours per week (3 ECTS, 19.50 hours of class, intermediate experience) and Programming needs 10.07 hours per week (6 ECTS, 39.00 hours of class, no previous experience), **when** the student has 17.50 free hours per week (2.5 hours from Monday to Friday, 3 hours on Saturday and 2 hours on Sunday), **then** the program will display the following plan:
-  - Monday: Math 2.50 hours, 0.00 hours remaining.
-  - Tuesday: Math 1.03 hours and Programming 1.47 hours, 0.00 hours remaining.
-  - Wednesday, Thursday and Friday: Programming 2.50 hours each, 0.00 hours remaining.
-  - Saturday: Programming 1.11 hours, 1.89 hours remaining.
-  - Sunday: no study planned, 2.00 hours remaining.
-  - Total planned: 13.60 hours (Math 3.53 hours, Programming 10.07 hours)
-  - Free hours remaining: 3.90 free hours remaining.
+  - Monday: Math 2.50 h, 0.00 h remaining.
+  - Tuesday: Math 1.03 h and Programming 1.47 h, 0.00 h remaining.
+  - Wednesday, Thursday and Friday: Programming 2.50 h each, 0.00 h remaining.
+  - Saturday: Programming 1.11 h, 1.89 h remaining.
+  - Sunday: no study planned, 2.00 h remaining.
+  - Total planned: 13.60 h (Math 3.53 h, Programming 10.07 h), with 3.90 free hours remaining.
 - **Given** the same modules, **when** the student has 1 free hour from Monday to Friday and 0 hours on Saturday and Sunday, **then** the program will display the following plan:
-  - Monday, Tuesday and Wednesday: Math 1.00 hours each, 0.00 hours remaining.
-  - Thursday: Math 0.53 hours and Programming 0.47 hours, 0.00 hours remaining.
-  - Friday: Programming 1.00 hours, 0.00 hours remaining.
-  - Saturday and Sunday: no study planned, 0.00 hours remaining.
-  - Total planned: 5.00 hours (Math 3.53 h, Programming 1.47 hours)
-  - Free hours remaining: 0.00 hours (8.60 hours of Programming could not be planned)
+  - Monday, Tuesday and Wednesday: Math 1.00 h each, 0.00 h remaining.
+  - Thursday: Math 0.53 h and Programming 0.47 h, 0.00 h remaining.
+  - Friday: Programming 1.00 h, 0.00 h remaining.
+  - Saturday and Sunday: no study planned, 0.00 h remaining.
+  - Total planned: 5.00 h (Math 3.53 h, Programming 1.47 h), and 8.60 h of Programming could not be planned.
 
 ---
 #### US-8: Record weekly studied hours
@@ -146,35 +143,25 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - The number of the week and if the self-study is finished for said week will be asked of the student. Only if the studying is done, will the student be able to record how many hours of self-study was done per module for the chosen week.
 - The amount of self-study hours the student should have invested per module per week will be displayed, as well as the previously recorded self-studied hours for the week, allowing the student to compare the two and see if the invested time was sufficient or not.
 - After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised modules selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. In the format:"  
-	Your selected modules are:  
-	modules  
-
-	The class hours are:  
-	module: class hours 
-
-	Your experience lever are:  
-	module: experience  
-
-
-	Your effective recorded self-study hours are: 
-
-	Week: nb of week  
-	module:hours"   
+Your selected modules are:  
+modules  
+The class hours are:  
+module:class hours  
+Your experience lever are:  
+module:experience  
+Your effective recorded self-study hours are:  
+Week: nb of week  
+module:hours"   
 E.g.:“  
-	Your selected modules are:  
-	Mathematics_1 
-
-	The class hours are:  
-	Mathematics_1: 1.5 
-
-	Your experience lever are:  
-	Mathematics_1: 2 
-
-
-	Your effective recorded self-study hours are:
-
-	Week: 1  
-	Mathematics_1: 3.5”.
+Your selected modules are:  
+Mathematics_1  
+The class hours are:  
+Mathematics_1: 1.5  
+Your experience lever are:  
+Mathematics_1:2  
+Your effective recorded self-study hours are:  
+Week: 1  
+Mathematics_1:3.5”.
 - At program start, the file is read and the message “Previous recording successfully loaded.” is displayed, so the student does not have to select the modules again.
 - If a week is recorded a second time, the new value replaces the old one. There is one value per module and week.
 - **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours that should have been invested for week 1 were 3.53.
@@ -202,7 +189,7 @@ E.g.:“
 - Show Assessement modules (from modules.txt)
 - Create personalised selection (choose modules)
 - Generate personalised weekly study plan
-- Save recorded self-study hours (to selfstudy_records.txt)
+- Save recorded self-study hours (study_log.txt)
 - Export bar chart (to progress_week_WW.png)
 
 ## ✅ Project Requirements
@@ -239,23 +226,13 @@ The program checks every input before it uses it:
 
 If an input is wrong, the program shows a message and asks again. The exact cases are the "However, given" lines in the user stories above. Code examples will be added when the functions are written.
 
-- **Menu option (main.py):** 
-The main menu accepts only the options 0 to 9. Every other input shows a message and the menu is displayed again:
+- **Menu option (main.py):** The main menu accepts only the options 0 to 9. Every other input shows a message and the menu is displayed again:
 
 	```python
 	else:
 	    print("Invalid choice.")
 	```
 	This also works for letters and empty input, because the input stays text and is only compared.
-
-- **Personalised module selection (US-2):** 
-The program asks the user to input the number of a module to add it to the personalised selection.
-
-	```python
-	if not selection.isdigit():
-            print("Invalid choice. Please select a number from the list.\n")
-	```
-	This rejects input that are not numbers.
 
 - **Class hours (US-4):** 
 The program asks again until the class hours are 0 or more and the class hours per semester are smaller than the workload of the module:
@@ -317,17 +294,6 @@ if len(need_by_module) == 0:
 ```
 This presents the plan from being created without modules, free hours or complete module data.
 
-- **Record self-study hours (US-8):**
-The program asks for which week the user wants to record self-study hours.
-	```python
-	try:
-        week_to_record=int(input("For which week would you like to record your effective self-study hours? (type in only the week number) ").strip())
-    except ValueError:
-        print(f"\nInvalid week number, please enter a whole number between {min(semester_weeks)} and {max(semester_weeks)}.")
-        week_to_record=-1
-        continue
-	```
-	This tries for an input that would present an error, here an input that would not be a integer, allowing the program to reject an invalid input.
 ---
 
 ---
@@ -346,26 +312,13 @@ The application reads and writes data using files:
 		```
 	- The application reads this file at startup to display the assessement modules.
 
-- **Output file:** `selfstudy_records.txt` — Written after every recorded week (US-8) and read at program start. One line per selected module and one line per recorded week and module.
+- **Output file:** `study_log.txt` — Written after every recorded week (US-8) and read at program start. One line per selected module and one line per recorded week and module.
 	- Example:
 		```
-		Your selected modules are:
-		Mathematics_1
-
-		The class hours are:
-		Mathematics_1: 1.5
-
-		Your experience level are:
-		Mathematics_1: 2
-
-
-		Your effective recorded self-study hours are:
-
-		Week: 1
-		Mathematics_1: 7.0
-
+		module;Mathematics_1;1.5;2
+		week;1;Mathematics_1;3.53;2.00
 		```
-	- The file keeps the module selection, the class hours, the level of the user and all recorded weeks between two program runs.
+	- The file keeps the selection and all recorded weeks between two program runs.
 
 - **Output file:** `progress_week_WW.png` — The bar chart exported in US-9, WW is the chosen week.
 
@@ -379,14 +332,14 @@ The application reads and writes data using files:
 ### 📂 Repository Structure
 ```text
 Basel_PT_Team_A/
-├── main.py             	# main program logic (console application)
-├── marine.py           	# US-1, US-2, US-8
-├── marcela.py          	# US-5, US-6, US-7
-├── tahir.py            	# US-3, US-4, US-9
-├── modules.txt         	# assessement modules (input data file)
-├── selfstudy_records.txt	# example of a generated recorded self-study hours (output file)
-├── meeting-notes.md    	# our notes, deadlines and objectives for the duration of the project
-└── README.md           	# project description and milestones
+├── main.py             # main program logic (console application)
+├── marine.py           # US-1, US-2, US-8
+├── marcela.py          # US-5, US-6, US-7
+├── tahir.py            # US-3, US-4, US-9
+├── modules.txt         # assessement modules (input data file)
+├── study_log.txt       # example of a generated recorded self-study hours (output file)
+├── meeting-notes.md    # our notes, deadlines and objectives for the duration of the project
+└── README.md           # project description and milestones
 ```
 
 ### How to Run
@@ -404,7 +357,7 @@ Basel_PT_Team_A/
 ### Libraries Used
 
 - Standard library only 
-- External matplotlib library, used for the bar chart in US-9
+- external matplotlib library, used for the bar chart in US-9
 
 ### Use of AI
 
@@ -416,7 +369,7 @@ We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed b
 |------------|----------------------------------------------|
 | Marine     | US-1, US-2 and US-8                          |
 | Marcela    | US-5, US-6 and US-7                          |
-| Tahir      | US-3, US-4 and US-9 (+ frame in main menu)	|
+| Tahir      | US-3, US-4 and US-9 (frame in main menu)	|
 
 
 ## 🤝 Contributing
