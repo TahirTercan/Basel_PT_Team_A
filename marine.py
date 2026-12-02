@@ -5,86 +5,92 @@ import marcela
 
 #creating dictionary for module-ects + module-description + module list
 def load_modules(module_file):
-     ects_by_name={}
-     description_by_name={}
-     skipped_line=0
+     ects_by_name = {}
+     description_by_name = {}
+     skipped_line = 0
      try :
          with open(module_file, "r", encoding="utf-8") as infile :
              infile.readline()
              for line in infile:
-                 parts=line.strip().split(";")
+                 parts = line.strip().split(";")
 
-                 if line.strip()=="" or len(parts)!=3:   #checking for empty lines and lines not in the right format
-                    skipped_line+=1
+                 if line.strip() == "" or len(parts) != 3:   #checking for empty lines and lines not in the right format
+                    skipped_line += 1
                     continue
         
                  module,ects,description=parts
-                 ects_by_name[module]=int(ects)    
-                 description_by_name[module]=description
-                 module_name=list(ects_by_name.keys())   
+                 ects_by_name[module] = int(ects)    
+                 description_by_name[module] = description
+                 module_name = list(ects_by_name.keys())   
              return ects_by_name, description_by_name, module_name, skipped_line
      except(FileNotFoundError):
          print("The file does not exist.")
 
+
 #showing the modules
 def show_modules_info(module_file):
-    ects_by_name, description_by_name, module_name, skipped_line=load_modules(module_file)
+    ects_by_name, description_by_name, module_name, skipped_line = load_modules(module_file)
     if skipped_line>0:                               
         print(f"Skipping {skipped_line} invalid lines")    #shows the number of invalid lines in the txt file
     for n in range(len(module_name)):
         print("\nBSc Business Information Technology - Semester 1 : Assessment modules")
         print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS : {description_by_name[module_name[n]]}")
 
+
 #---------------------------------------------------------------------------------------------
 # US-2 : add module to selection and show overall hours to invest
 
-my_modules=[]   #personalised module list
+
+my_modules = []   #personalised module list
+
 
 #calculates overall hours/module from personalised module list
 def hours_per_modules(module_file):   
-    ects_by_name, description_by_name, module_name, skipped_line=load_modules(module_file)
-    hours_by_module={}  #overall hours/module dictionary 
+    ects_by_name, description_by_name, module_name, skipped_line = load_modules(module_file)
+    hours_by_module = {}  #overall hours/module dictionary 
     for module in my_modules:
         if module in ects_by_name:
-            hours_by_module[module]=ects_by_name[module]*marcela.HOURS_PER_ECTS  
+            hours_by_module[module] = ects_by_name[module] * marcela.HOURS_PER_ECTS  
     return hours_by_module
+
 
 #displays selected modules with nb ECTS and calculated overall hours
 def show_overall_hours(module_file):    
-    ects_by_name, description_by_name, module_name, skipped_line=load_modules(module_file)
-    hours_by_module=hours_per_modules(module_file)
+    ects_by_name, description_by_name, module_name, skipped_line = load_modules(module_file)
+    hours_by_module = hours_per_modules(module_file)
     for module in hours_by_module:
         print(f"{module} - {ects_by_name[module]} ECTS : {hours_by_module[module]} hours.")   
 
+
 #making personalised module selection
 def select_modules(module_file):
-    selection=""
-    ects_by_name, description_by_name, module_name, skipped_line=load_modules(module_file)
-    if my_modules!=[]:  #showing the personalised list if smth is already in it
+    selection = ""
+    ects_by_name, description_by_name, module_name, skipped_line = load_modules(module_file)
+    if my_modules != []:  #showing the personalised list if smth is already in it
                 print("Your current personalised module list is:", my_modules)
                 print()
-    while selection!=0:
+    while selection != 0:
         print("Creating personalised module list - select an option: ")
         for n in range(len(module_name)):
             print(f"{n+1} {module_name[n]}")    
         print("0 Exit selection")   #add option to exit on the displayed list
-        selection=input("\nSelect which module you are taking this semester or 0 to exit: ")
+        selection = input("\nSelect which module you are taking this semester or 0 to exit: ")
         print()
         if not selection.isdigit():
             print("Invalid choice. Please select a number from the list.\n")
         else :
-            selection=int(selection)
-            if selection==0:    
+            selection = int(selection)
+            if selection == 0:    
                 print("Exiting module selection.\n")
             elif selection < 1 or selection > len(module_name):    
                 print("Invalid choice. Please select a number from the list.\n")
-            elif len(my_modules)==len(module_name):  
+            elif len(my_modules) == len(module_name):  
                 print("All possible modules are selected, your personalised module list is full.")
                 print("Exiting module selection.\n")
-                selection=0   
+                selection = 0   
             elif module_name[selection-1] in my_modules:    
                 print("The selected module is already in your personalised list:")
-                if len(my_modules)!=0:    
+                if len(my_modules) != 0:    
                     print(my_modules)
                 print()
             else:
@@ -103,33 +109,36 @@ def select_modules(module_file):
 
 #showing personalised module selection
 def show_selected_modules(modules):
-    if len(modules)==0:
+    if len(modules) == 0:
         print("No modules selected, please add modules with option 2 in the main menu.")
     else :
         print(f"Your personalised module selection is: {modules}")
 
-#weeks in the semester with associated dates
-semester_weeks={1:"14/09-20/09",
-                2:"21/09-27/09",
-                3:"28/09-04/10",
-                4:"05/10-11/10",
-                5:"12/10-18/10",
-                6:"19/10-25/10",
-                7:"26/10-01/11",
-                8:"02/11-08/11",
-                9:"09/11-15/11",
-                10:"16/11-22/11",
-                11:"23/11-29/11",
-                12:"30/11-06/12",
-                13:"07/12-13/12",
-                14:"14/12-20/12"}
 
-semester_selfstudy={}
+#weeks in the semester with associated dates
+semester_weeks = {1:"14/09-20/09",
+                 2:"21/09-27/09",
+                 3:"28/09-04/10",
+                 4:"05/10-11/10",
+                 5:"12/10-18/10",
+                 6:"19/10-25/10",
+                 7:"26/10-01/11",
+                 8:"02/11-08/11",
+                 9:"09/11-15/11",
+                 10:"16/11-22/11",
+                 11:"23/11-29/11",
+                 12:"30/11-06/12",
+                 13:"07/12-13/12",
+                 14:"14/12-20/12"}
+
+
+semester_selfstudy = {}
+
 
 #recording self-study hours 
 def record_effective_selfstudy(selected_module):
-    week_to_record=-1
-    continue_recorded=True
+    week_to_record = -1
+    continue_recorded = True
     print("Weekly record of self-study hours.")
     while continue_recorded:
         print(f"{"Week":<6}{"Dates":<14}")
@@ -139,59 +148,60 @@ def record_effective_selfstudy(selected_module):
         print(f"{0:<6}{"exit":<14}")
 
         try:
-            week_to_record=int(input("For which week would you like to record your effective self-study hours? (type in only the week number) ").strip())
+            week_to_record = int(input("For which week would you like to record your effective self-study hours? (type in only the week number) ").strip())
         except ValueError:
             print(f"\nInvalid week number, please enter a whole number between {min(semester_weeks)} and {max(semester_weeks)}.")
-            week_to_record=-1
+            week_to_record = -1
             continue
 
-        if week_to_record==0:
+        if week_to_record == 0:
             print("Exiting self-study hours per week recording.")
-            continue_recorded=False
+            continue_recorded = False
         elif week_to_record not in semester_weeks:
             print(f"Invalid week number, please select a number between {min(semester_weeks)} and {max(semester_weeks)}.")
         else :
             finished=""
-            while finished!="yes" and finished!="no":
+            while finished != "yes" and finished != "no":
                 finished=input(f"Are you finished with your self-study for week {week_to_record}? yes/no ").strip().lower()
-                if finished!="yes" and finished!="no":
+                if finished != "yes" and finished != "no":
                     print("Invalid answer. Please answer only by yes or no.") 
-            if finished=="no":
+            if finished == "no":
                 print(f"\nCome back to record your hours when you are finished with your self-study for week {week_to_record}.")
-                continue_recorded=False
-            elif finished=="yes":
+                continue_recorded = False
+            elif finished == "yes":
                 print("\nGood job! Let's record your self-study hours.\n")
-                recorded_weekly_hours={}
+                recorded_weekly_hours = {}
                 for module in selected_module:
                     good_answer=False
                     while not good_answer:
                         try:
-                            hours=float(input(f"How many hours of self-study would you like to record for {module} for week {week_to_record}? (please enter only up to 2 decimals) ").strip().replace(",","."))
-                            if hours<0:
+                            hours = float(input(f"How many hours of self-study would you like to record for {module} for week {week_to_record}? (please enter only up to 2 decimals) ").strip().replace(",","."))
+                            if hours < 0:
                                 print("Your self-study time cannot be negative.")
-                            if hours>168:
+                            if hours > 168:
                                 print("That's more hours than there are in a week, are you sure you haven't made a typo?.")
                             else:
-                                recorded_weekly_hours[module]=round(hours,2)
-                                good_answer=True
+                                recorded_weekly_hours[module] = round(hours,2)
+                                good_answer = True
                         except ValueError:
                             print("Invalid self-study input. Please enter a number, for example 2.5.")
-                semester_selfstudy[week_to_record]=recorded_weekly_hours
-                continue_recorded=False         
+                semester_selfstudy[week_to_record] = recorded_weekly_hours
+                continue_recorded = False         
     return week_to_record, semester_selfstudy
 
 #showing both planned and effective self-study hours to allow student to compare them
 def show_planned_effective_selfstudy(selected_module, module_file, class_hours_by_name, experience_by_name):
-    week_to_record, semester_selfstudy=record_effective_selfstudy(selected_module)
-    supposed_selfstudy=marcela.self_study_per_week_by_module(selected_module, module_file, class_hours_by_name, experience_by_name)
+    week_to_record, semester_selfstudy = record_effective_selfstudy(selected_module)
+    supposed_selfstudy = marcela.self_study_per_week_by_module(selected_module, module_file, class_hours_by_name, experience_by_name)
     for week, recorded_weekly_hours in sorted(semester_selfstudy.items()):
         print(f"\nHere is your recording for week {week}:")
         for module in recorded_weekly_hours:
-            effective=marcela.round_half_up(recorded_weekly_hours[module])
+            effective = marcela.round_half_up(recorded_weekly_hours[module])
             if module in supposed_selfstudy:
-                supposed=marcela.round_half_up(supposed_selfstudy[module])
+                supposed = marcela.round_half_up(supposed_selfstudy[module])
                 print(f"For {module}, you were supposed to invest {supposed:.2f}hours of self study and you effectively invested {effective:.2f}hours.")
         print(f"\nYour self-study record was created !")
+
 
 #creating outfile to save data
 def save_selfstudy_data(selected_module, class_hours_by_name, experience_by_name, semester_selfstudy):
@@ -217,40 +227,41 @@ def save_selfstudy_data(selected_module, class_hours_by_name, experience_by_name
                 if module in selected_module:
                     outfile.write(f"{module}: {hours}\n")
 
+
 #loading previously saved data
 def load_selfstudy_data():
-    selected_module=[]
-    class_hours_by_name={}
-    experience_by_name={}
-    semester_selfstudy={}
+    selected_module = []
+    class_hours_by_name = {}
+    experience_by_name = {}
+    semester_selfstudy = {}
 
     current_selection=""
     with open("selfstudy_records.txt", "r") as infile:
         for line in infile:
             line=line.strip()
-            if line=="":
+            if line == "":
                 continue
-            elif line=="Your selected modules are:":
-                current_selection="modules"
-            elif line=="The class hours are:":
-                current_selection="class_hours"
-            elif line=="Your experience level are:":
-                current_selection="experience_level"
-            elif line=="Your effective recorded self-study hours are:":
-                current_selection="selfstudy"
-            elif current_selection=="modules":
+            elif line == "Your selected modules are:":
+                current_selection = "modules"
+            elif line == "The class hours are:":
+                current_selection = "class_hours"
+            elif line == "Your experience level are:":
+                current_selection = "experience_level"
+            elif line == "Your effective recorded self-study hours are:":
+                current_selection = "selfstudy"
+            elif current_selection == "modules":
                 selected_module.append(line)
-            elif current_selection=="class_hours":
-                module, hours=line.split(":")
-                class_hours_by_name[module]=float(hours)
-            elif current_selection=="experience_level":
-                module, experience=line.split(":")
-                experience_by_name[module]=int(experience)
-            elif current_selection=="selfstudy":
+            elif current_selection == "class_hours":
+                module, hours = line.split(":")
+                class_hours_by_name[module] = float(hours)
+            elif current_selection == "experience_level":
+                module, experience = line.split(":")
+                experience_by_name[module] = int(experience)
+            elif current_selection == "selfstudy":
                 if line.startswith("Week:"):
-                    week=int(line.split(":")[1])
-                    semester_selfstudy[week]={}
+                    week = int(line.split(":")[1])
+                    semester_selfstudy[week] = {}
                 else:
                     module, hours=line.split(":")
-                    semester_selfstudy[week][module]=float(hours)
+                    semester_selfstudy[week][module] = float(hours)
     return selected_module, class_hours_by_name, experience_by_name, semester_selfstudy
