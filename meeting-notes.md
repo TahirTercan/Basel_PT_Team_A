@@ -91,6 +91,31 @@ Let’s aim for 29. Nov.
 - implement US-5 and 6 to the main menus
 - look to link our user stories together to avoid redundance 
 
+## Meeting Notes 25.11.2026 - Meeting #8
+
+### Done
+- progress done on user stories
+- update acceptance criteria and edge cases
+- US-5 and US-6 added to the main menu
+- work together to reuse functions already created to avoid redundance
+
+### To do until 29.11
+- finish all user stories
+- prepare for coaching session on the 02.12
+
+## Meeting Notes 02.12.2026 - Meeting #9
+
+### Done
+- coaching session with Phillip completed
+- all user stories are up and running
+- testing the features
+- review all the files and program flow as a group
+- started preparing for the presentation
+
+### To do until 06.12
+- polish the code according to PEP8 guidelines
+- implement Phillip's advice
+
 ## How we collaborate
 - MS Teams
 - Whatsapp

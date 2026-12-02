@@ -14,7 +14,8 @@ def round_half_up(value):
     return round(value + 0.000001, 2)
 
 #self-study hours of one module for the whole semester
-def self_study_per_semester(module, module_file, class_hours_semester, experience_level):
+def self_study_per_semester(module, module_file, 
+                            class_hours_semester, experience_level):
     import marine      #this enables me to use hours_per_modules from Marine's file
     workload_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30)
     subject_workload = workload_by_module[module] #total hours of this module
@@ -30,7 +31,8 @@ def self_study_per_week(hours_semester):
 #--------------------------------------------------------------------------------------------------------------------------------
 
 #US-5: View Self-Study Hours per Module and Week
-def view_self_study(selected_modules, module_file, class_hours_by_name, experience_by_name):
+def view_self_study(selected_modules, module_file, 
+                    class_hours_by_name, experience_by_name):
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
         return 0, 0 #return back to main menu
