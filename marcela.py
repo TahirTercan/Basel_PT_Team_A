@@ -1,8 +1,8 @@
 #constants (for all User stories)
-HOURS_PER_ECTS = 30
-WEEKS_FOR_SELF_STUDY = 14
-WEEKS_FOR_LECTURES = 13
-REDUCTION_BY_LEVEL = {1: 0.0, 2: 0.30, 3: 0.60}
+HOURS_PER_ECTS = 30 #1 ECTS = 30 hours of work
+WEEKS_FOR_SELF_STUDY = 14 #there are 14 weeks in a semester for self study
+WEEKS_FOR_LECTURES = 13 #there are 13 weeks on lectures in a semester = class hours * 13
+REDUCTION_BY_LEVEL = {1: 0.0, 2: 0.30, 3: 0.60} #experience level: reduction of the self-study hours
 EXPERIENCE_NAMES = {1: "No previous experience", 2: "Intermediate experience", 3: "High experience"}
 DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
@@ -15,11 +15,13 @@ def round_half_up(value):
 
 #self-study hours of one module for the whole semester
 def self_study_per_semester(module, module_file, class_hours_semester, experience_level):
-    import marine      #this enables me to use load_modules from Marine's file
-    hours_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30)
-    subject_workload = hours_by_module[module]
+    import marine      #this enables me to use hours_per_modules from Marine's file
+    workload_by_module = marine.hours_per_modules(module_file) #function from Marine's file: hours of each selected module (ECTS * 30)
+    subject_workload = workload_by_module[module] #total hours of this module
+    self_study_hours = subject_workload - class_hours_semester
     reduction = REDUCTION_BY_LEVEL[experience_level]
-    return (subject_workload - class_hours_semester) * (1 - reduction)
+
+    return self_study_hours * (1 - reduction)
 
 #self-study hours of one module for one week
 def self_study_per_week(hours_semester):
@@ -31,17 +33,17 @@ def self_study_per_week(hours_semester):
 def view_self_study(selected_modules, module_file, class_hours_by_name, experience_by_name):
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
-        return 0, 0                        #return back to main menu
+        return 0, 0 #return back to main menu
 
-    total_semester = 0
+    total_semester = 0 #totals use the exact values, not the rounded values
     total_week = 0
-    counted_modules = 0                     #how many modules have complete data
+    counted_modules = 0 #how many modules have complete data
 
     for module in selected_modules:
         if module not in class_hours_by_name or module not in experience_by_name:
             print(f"{module}: data missing. Please complete it with option 4.")
             continue
-    
+
         class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES #class hours per semester
         level = experience_by_name[module]
 
@@ -54,9 +56,9 @@ def view_self_study(selected_modules, module_file, class_hours_by_name, experien
 
         print(f"{module}: {class_hours:.2f} hours class, {EXPERIENCE_NAMES[level]}, {round_half_up(hours_semester):.2f} hours per semester, {round_half_up(hours_week):.2f} hours per week")
 
-    if counted_modules > 0 :
+    if counted_modules > 0:
         print(f"Total: {round_half_up(total_semester):.2f} hours per semester, {round_half_up(total_week):.2f} hours per week")
-    else :
+    else:
         print("No module has complete data yet.")
 
     return total_semester, total_week
@@ -75,15 +77,15 @@ def total_self_study_per_week(selected_modules, module_file, class_hours_by_name
 
 #self-study hours per week of ALL selected modules with complete data --> needed for US8, returns a dictionary {module: hours per week}
 def self_study_per_week_by_module(selected_modules, module_file, class_hours_by_name, experience_by_name):
-    hours_by_module = {}
+    week_hours_by_module = {}
 
     for module in selected_modules:
         if module in class_hours_by_name and module in experience_by_name:
             class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES #class hours per semester
             hours_semester = self_study_per_semester(module, module_file, class_hours, experience_by_name[module])
-            hours_by_module[module] = self_study_per_week(hours_semester)
+            week_hours_by_module[module] = self_study_per_week(hours_semester)
 
-    return hours_by_module
+    return week_hours_by_module
 
 
 #--------------------------------------------------------------------------------------------------------------------------------
@@ -182,9 +184,8 @@ def create_study_plan(selected_modules, module_file, class_hours_by_name, experi
                 print(f" {module} {round_half_up(hours):.2f} hours", end="")
                 modules_today += 1
 
-        #these 3 lines are outside of the module loop: they run once per day
         if modules_today == 0:
-            print(" no study planned", end="")
+            print("No study planned", end="")
         print(f", {round_half_up(free_left):.2f} hours remaining.")
         total_free_left += free_left
 
