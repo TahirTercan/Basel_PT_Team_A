@@ -180,6 +180,7 @@ E.g.:“
 - **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours that should have been invested for week 1 were 3.53.
 - **However, given** no modules were selected, **then** the program will show the error message "No modules selected, please add modules with option 2 in the main menu.".
 - **However, given** selfstudy_records.txt does not exist at the start of the program, **then** the message “No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.” is displayed and the program starts with an empty selection.
+- **However, given** the input for the amount of self-study is more than 168h per week for a module, **then** the message "That's more hours than there are in a week, are you sure you haven't made a typo?" is displayed and the program asks to input the self-study hours again.
 
 ---
 #### US-9: Export bar chart from beginning of semester until given week
@@ -368,7 +369,7 @@ The application reads and writes data using files:
 ## ⚙️ Implementation
 
 ### Technology
-- Python 3.x
+- Python 3.12 minimum
 - Environment: Visual Studio Code (VS Code)
 - One external library for the chart: matplotlib 3.11 or higher
 
