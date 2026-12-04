@@ -19,23 +19,30 @@ MENU = (
 )
 MODULE_FILE = "modules.txt"
 
-#load saved records or tells the user a new session is starting
+
 def load_previous_session():
+    """Load the saved records or start a new session.
+    
+    Read selfstudy_records.txt. If the file does not exist, tell the
+    user that a new session starts.
+    """
+    
     try:
-        (marine.my_modules, 
-        tahir.class_hours_by_name,
-        tahir.experience_by_name,
-        marine.semester_selfstudy) = marine.load_selfstudy_data()
+        (marine.my_modules,
+         tahir.class_hours_by_name,
+         tahir.experience_by_name,
+         marine.semester_selfstudy) = marine.load_selfstudy_data()
         print("\nPrevious recording successfully loaded.")
         print("You can now directly select option 6.")
     except FileNotFoundError:
         print("\nNo previous recording was found. You are starting a new session.")
-        print("Please run through the program until at least" +
-              " option 8 of the main menu to save.")
+        print("Please run through the program until at least "
+              "option 8 of the main menu to save.")
 
 
 def main():
-    ects_by_name, descriptions, names, skipped = (marine.load_modules(MODULE_FILE))
+    """Run the Study Planner menu until the user chooses 0."""
+    ects_by_name = marine.load_modules(MODULE_FILE)[0]
     free_hours_by_day = {}  # filled with US6 and used later for US7
     choice = ""
     while choice != "0":
@@ -54,7 +61,7 @@ def main():
             tahir.enter_class_hours(marine.my_modules, ects_by_name)
         elif choice == "5":
             marcela.view_self_study(marine.my_modules, MODULE_FILE,
-                tahir.class_hours_by_name, tahir.experience_by_name)
+                                    tahir.class_hours_by_name, tahir.experience_by_name)
         elif choice == "6":
             total_week = marcela.total_self_study_per_week(marine.my_modules,
                 MODULE_FILE, tahir.class_hours_by_name, tahir.experience_by_name)
@@ -64,9 +71,9 @@ def main():
                 tahir.class_hours_by_name, tahir.experience_by_name, free_hours_by_day)
         elif choice == "8":
             marine.show_selected_modules(marine.my_modules)
-            if len(marine.my_modules) != 0:
+            if marine.my_modules:
                 marine.show_planned_effective_selfstudy(marine.my_modules, MODULE_FILE,
-                    tahir.class_hours_by_name, tahir.experience_by_name)
+                                                        tahir.class_hours_by_name, tahir.experience_by_name)
                 marine.save_selfstudy_data(marine.my_modules, tahir.class_hours_by_name,
                     tahir.experience_by_name, marine.semester_selfstudy)
         elif choice == "9":
