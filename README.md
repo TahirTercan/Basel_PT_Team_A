@@ -27,7 +27,7 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 
 **Acceptance criteria**
 - The assesment modules list, their ECTS and description are displayed when selecting option 1 in the main menu.
-- Each module is shown on its own line in the format "Name of the module - number of ECTS : description".
+- Each module is shown on its own line in the format "Name of the module - number of ECTS: description".
 - The displayed list starts at 1 and follows the order in modules.txt.
 - **Given** modules.txt contains the five assesment modules, **when** the list is diplayed, **then** five line are shown.
 - **However, given** a line in modules.txt does not have the format "Name;ECTS;description", **then** this line is skipped with the message "Skipping {nb of line} invalid line(s)” and the other modules are still displayed.
@@ -40,7 +40,7 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 - The list of modules with their associated number is displayed to allow the student to know which number should be selected depending on which class is taken, in the format "Name of the module", when selecting option 2 in the main menu.
 - The displayed list starts at 1. and follows the order in module.txt.
 - The programm will ask which module should be added to the personalised selection.
-- If the selection is done, the calculation of the overall hours of the selected modules will be displayed. Each line will display one module and its associated overall hours in the format "Name of the module - Number of ECTS : {overall hours to invest for module} hours.".
+- If the selection is done, the calculation of the overall hours of the selected modules will be displayed. Each line will display one module and its associated overall hours in the format "Name of the module - Number of ECTS: {overall hours to invest for module} hours.".
 - **Given** the module 1 Mathematics_1 which represents 3 ECTS,**when** the module selection consists of Mathematics_1, **then** the overall hours for this module will be displayed, i.e. 90 hours.
 - **However, given** a number is not an option in the list,  **then** the message "Invalid choice. Please select a number from the list." will be displayed and the selecting question will be asked again.
 - **However, given** a number is already selected, **then** the message "The selected module is already in your personalised list" will be displayed, the personalised list will be displayed and the selecting question will be asked again.
@@ -178,7 +178,7 @@ E.g.:“
 - At program start, the file is read and the message “Previous recording successfully loaded.” is displayed, so the student does not have to select the modules again.
 - If a week is recorded a second time, the new value replaces the old one. There is one value per module and week.
 - **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours that should have been invested for week 1 were 3.53.
-- **However, given** no modules were selected, **then** the program will show the error message "No modules selected, please add modules with option 2 in the main menu.".
+- **However, given** no modules were selected, **then** the program will show the error message "No module selected, please add modules with option 2 in the main menu.".
 - **However, given** selfstudy_records.txt does not exist at the start of the program, **then** the message “No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.” is displayed and the program starts with an empty selection.
 - **However, given** the input for the amount of self-study is more than 168h per week for a module, **then** the message "That's more hours than there are in a week, are you sure you haven't made a typo?" is displayed and the program asks to input the self-study hours again.
 

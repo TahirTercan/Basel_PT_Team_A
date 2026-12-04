@@ -8,7 +8,7 @@ import marcela
 
 def load_modules(module_file):
     """Read the assessment modules from the module file.
-    
+
     Skip empty lines and lines that do not have three parts.
     Return the ECTS per module, the description per module,
     the list of module names and the number of skipped lines.
@@ -19,30 +19,29 @@ def load_modules(module_file):
     skipped_line = 0
     try:
         with open(module_file, "r", encoding="utf-8") as infile:
-            infile.readline()
             for line in infile:
-                parts = line.strip().split(";")
+                parts = [part.strip() for part in line.split(";")]
                 # check empty lines or not 3 parts format
-                if line.strip() == "" or len(parts) != 3:
+                if len(parts) != 3 or not parts[1].isdecimal():
                     skipped_line += 1
                     continue
-
                 module, ects, description = parts
                 ects_by_name[module] = int(ects)
                 description_by_name[module] = description
                 module_name = list(ects_by_name.keys())
-            return ects_by_name, description_by_name, module_name, skipped_line
     except FileNotFoundError:
-        print("The file does not exist.")
+        print(f"The file {module_file} does not exist.")
+    return (ects_by_name, description_by_name, module_name,
+            skipped_line)
 
 
 def show_modules_info(module_file):
     """Print the numbered list of modules with ECTS and description."""
-    
+
     (ects_by_name, description_by_name,
      module_name, skipped_line) = load_modules(module_file)
     if skipped_line > 0:
-        print(f"Skipping {skipped_line} invalid lines")
+        print(f"Skipping {skipped_line} invalid line(s)")
     print("\nBSc Business Information Technology - Semester 1: Assessment modules")
     for n in range(len(module_name)):
         print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS: "
@@ -58,20 +57,22 @@ my_modules = []  # personalised module list
 
 def hours_per_modules(module_file):
     """Return the total workload in hours of each selected module.
-    
+
     The workload is ECTS multiplied by the hours per ECTS.
     """
+
     ects_by_name = load_modules(module_file)[0]
     hours_by_module = {}  # overall hours/module dictionary
     for module in my_modules:
         if module in ects_by_name:
-            hours_by_module[module] = ects_by_name[module] * marcela.HOURS_PER_ECTS
+            hours_by_module[module] = (ects_by_name[module]
+                                       * marcela.HOURS_PER_ECTS)
     return hours_by_module
 
 
 def show_overall_hours(module_file):
     """Print each selected module with its ECTS and total hours."""
-    
+
     ects_by_name = load_modules(module_file)[0]
     hours_by_module = hours_per_modules(module_file)
     for module in hours_by_module:
@@ -81,12 +82,12 @@ def show_overall_hours(module_file):
 
 def select_modules(module_file):
     """Let the student add modules to the personalised selection.
-    
+
     Ask for the module number until the student enters 0 or every module
     is selected. Then print the total hours per selected module and
     return the selection.
     """
-    
+
     selection = ""
     module_name = load_modules(module_file)[2]
     if my_modules:  # showing the personalised list if smth is already in it
@@ -98,23 +99,25 @@ def select_modules(module_file):
             print(f"{n+1} {module_name[n]}")
         print("0 Exit selection")  # add option to exit on the displayed list
         selection = input("\nSelect which module you are taking this semester "
-                          "or 0 to exit: ")
+                          "or 0 to exit: ").strip()
         print()
-        if not selection.isdigit():
+        if not selection.isdecimal():
             print("Invalid choice. Please select a number from the list.\n")
         else:
             selection = int(selection)
             if selection == 0:
                 print("Exiting module selection.\n")
             elif selection < 1 or selection > len(module_name):
-                print("Invalid choice. Please select a number from the list.\n")
+                print("Invalid choice. "
+                      "Please select a number from the list.\n")
             elif len(my_modules) == len(module_name):
                 print("All possible modules are selected, your personalised "
                       "module list is full.")
                 print("Exiting module selection.\n")
                 selection = 0
             elif module_name[selection-1] in my_modules:
-                print("The selected module is already in your personalised list:")
+                print("The selected module is already in your "
+                      "personalised list:")
                 if my_modules:
                     print(my_modules)
                 print()
@@ -123,11 +126,11 @@ def select_modules(module_file):
                 print("Module added. Your list is now: ")
                 print(my_modules)
                 print()
-    print("Your personalised module selection with the associated overall hours "
-          "to be invested per module is:")
+    print("Your personalised module selection with the associated overall "
+          "hours to be invested per module is:")
     show_overall_hours(module_file)  # print function: modules + ECTS + overall hours
-    print("\nIf you wish to delete a module from your selection, select option 3 "
-          "in the main menu.")
+    print("\nIf you wish to delete a module from your selection, "
+          "select option 3 in the main menu.")
     return my_modules
 
 
@@ -137,8 +140,8 @@ def select_modules(module_file):
 
 def show_selected_modules(modules):
     """Print the personalised module selection, or an error if empty."""
-    
-    if len(modules) == 0:
+
+    if not modules:
         print("No module selected, please add modules with option 2 in the main menu.")
     else:
         print(f"Your personalised module selection is: {modules}")
@@ -168,12 +171,12 @@ semester_selfstudy = {}
 
 def record_effective_selfstudy(selected_module):
     """Ask for a week and the hours studied per selected module.
-    
+
     Store the hours in semester_selfstudy, replacing an earlier
     record of the same week. Return the recorded week and the
     dictionary with all recorded weeks.
     """
-    
+
     week_to_record = -1
     continue_recorded = True
     print("Weekly record of self-study hours.")
@@ -240,25 +243,31 @@ def show_planned_effective_selfstudy(selected_module,
                                      class_hours_by_name,
                                      experience_by_name):
     """Record the studied hours, then compare them with the plan.
-    
+
     For each recorded week and module, print the planned and the
     effective self-study hours.
     """
+
+    week, semester_selfstudy = record_effective_selfstudy(selected_module)
+    if week is None:
+        return
     
-    semester_selfstudy = record_effective_selfstudy(selected_module)[1]
-    supposed_selfstudy = marcela.self_study_per_week_by_module(selected_module,
-                                                               module_file,
-                                                               class_hours_by_name,
-                                                               experience_by_name)
-    for week, recorded_weekly_hours in sorted(semester_selfstudy.items()):
-        print(f"\nHere is your recording for week {week}:")
-        for module in recorded_weekly_hours:
-            effective = marcela.round_half_up(recorded_weekly_hours[module])
+    supposed_selfstudy = marcela.self_study_per_week_by_module(
+        selected_module, module_file,
+        class_hours_by_name, experience_by_name)
+    
+    print(f"\nHere is your recording for week {week}:")
+    for module, recorded_weekly_hours in semester_selfstudy[week].items():
+            effective = marcela.round_half_up(recorded_weekly_hours)
             if module in supposed_selfstudy:
                 supposed = marcela.round_half_up(supposed_selfstudy[module])
-                print(f"For {module}, you were supposed to invest {supposed:.2f} "
-                      f"hours of self study and you effectively invested {effective:.2f} hours.")
-        print("\nYour self-study record was created!")
+                print(f"For {module}, you were supposed to invest "
+                      f"{supposed:.2f} hours of self study and you "
+                      f"effectively invested {effective:.2f} hours.")
+            else:
+                print(f"{module}: {effective:.2f} hours recorded. No planned "
+                      "hours yet, please complete option 4.")
+    print("\nYour self-study record was created!")
 
 
 def save_selfstudy_data(selected_module,
@@ -266,11 +275,11 @@ def save_selfstudy_data(selected_module,
                         experience_by_name,
                         semester_selfstudy):
     """Write the selection, class hours, experience and records.
-    
+
     Save everything to selfstudy_records.txt so that the next program
     start can load it again.
     """
-    
+
     with open("selfstudy_records.txt", "w", encoding="utf-8") as outfile:
         outfile.write("Your selected modules are:\n")
         for module in selected_module:
@@ -287,7 +296,8 @@ def save_selfstudy_data(selected_module,
                 outfile.write(f"{module}: {experience_by_name[module]}\n")
 
         outfile.write("\n\nYour effective recorded self-study hours are:\n")
-        for week, recorded_weekly_hours in semester_selfstudy.items():
+        for week, recorded_weekly_hours in sorted(
+            semester_selfstudy.items()):
             outfile.write(f"\nWeek: {week}\n")
             for module, hours in recorded_weekly_hours.items():
                 if module in selected_module:
@@ -296,11 +306,11 @@ def save_selfstudy_data(selected_module,
 
 def load_selfstudy_data():
     """Load saved data session from selfstudy_records.txt.
-    
+
     Return the selected modules, the class hours, the experience
     levels and the recorded self-study hours per week.
     """
-    
+
     selected_module = []
     class_hours_by_name = {}
     experience_by_name = {}
