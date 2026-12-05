@@ -73,7 +73,7 @@ def main(start_date):
         return
     if start_date is None:
         start_date = marine.ask_start_date()
-    marine.semester_weeks = marine.build_semester_week(start_date)
+    marine.semester_weeks = marine.build_semester_weeks(start_date)
     free_hours_by_day = {}  # filled with US6 and used later for US7
     choice = ""
     while choice != "0":

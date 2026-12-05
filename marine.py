@@ -155,7 +155,7 @@ def check_date(given_date):
     """Return the date of a DD.MM.YYYY text, or None if it is invalid."""
 
     parts = given_date.strip().split(".")
-    if len(parts) != 3 or len(parts[2] != 4):
+    if len(parts) != 3 or len(parts[2]) != 4:
         return None
     if not all(part.isdecimal() for part in parts):
         return None
@@ -170,7 +170,7 @@ def ask_start_date():
     """Ask for the Monday of week 1 until is it valid. Return the date."""
 
     while True:
-        asked_date = input("What is the date of the Monday of the first week "
+        asked_date = input("\nWhat is the date of the Monday of the first week "
                            "of the semester? (DD.MM.YYYY, e.g. 14.09.2026) ")
         start_date = check_date(asked_date)
         if start_date is None:
@@ -213,9 +213,9 @@ def ask_week():
 
     while True :
         show_weeks()
-        week_to_record = int(input("For which week would you like to record your "
+        week_to_record = input("For which week would you like to record your "
                                     "effective self-study hours? "
-                                    "(type in only the week number) ").strip())
+                                    "(type in only the week number) ").strip()
         week = int(week_to_record) if week_to_record.isdecimal() else -1  # -1 not an acceptable number
         if week != 0 and week not in semester_weeks:
             print(f"\nInvalid week number, please enter a whole number "
@@ -300,7 +300,7 @@ def show_planned_effective_selfstudy(selected_module,
         selected_module, module_file,
         class_hours_by_name, experience_by_name)
     
-    print(f"\nHere is your recording for week {week}:")
+    print(f"\nHere is your recording for week {week}:\n")
     for module, recorded_weekly_hours in semester_selfstudy[week].items():
             effective = marcela.round_half_up(recorded_weekly_hours)
             if module in supposed_selfstudy:
@@ -309,12 +309,10 @@ def show_planned_effective_selfstudy(selected_module,
                       f"{supposed:.2f} hours of self study and you "
                       f"effectively invested {effective:.2f} hours.")
                 if supposed <= effective:
-                    print(f"Well done! You have studied enough for {module} "
-                          f"for week {week}.")
+                    print(f"Well done! You have studied enough.\n")
                 else:
-                    print(f"Your effective self-study hours for {module} "
-                          f"for week {week} was insufficent. "
-                          "Be careful not to fall behind!")
+                    print("Your self-study hours were insufficent. "
+                          "Be careful not to fall behind!\n")
             else:
                 print(f"{module}: {effective:.2f} hours recorded. No planned "
                       "hours yet, please complete option 4.")
