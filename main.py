@@ -20,46 +20,60 @@ MENU = (
 
 MODULE_FILE = "modules.txt"
 
-def show_record():
+
+def show_record(selected_module, class_hours_by_name, experience_by_name):
     """Print modules, class hours and experience level from selfstudy_records.txt."""
 
-    (selected_module, class_hours_by_name,
-     experience_by_name, _) = marine.load_selfstudy_data()
-    print(f"Your modules from last session are:")
+    print("Your modules from last session are:")
     for module in selected_module:
-        class_hours = class_hours_by_name[module]
-        level = experience_by_name[module]
-        print(f"{module} - {class_hours} hours of class, experince level: {level}.")
+        if module in class_hours_by_name and module in experience_by_name:
+            print(f"{module} - {class_hours_by_name[module]} hours of class, "
+                  f"experience level: {experience_by_name[module]}.")
+        else:
+            print(f"{module} - class hours and experience level are missing, "
+                  "please complete optin 4.")
 
 
 def load_previous_session():
     """Load the saved records or start a new session.
 
     Read selfstudy_records.txt. If the file does not exist, tell the
-    user that a new session starts.
+    user that a new session starts. Return the start date of the
+    semester, or None if it is not known yet.
     """
 
     try:
         (marine.my_modules,
          tahir.class_hours_by_name,
          tahir.experience_by_name,
-         marine.semester_selfstudy) = marine.load_selfstudy_data()
+         marine.semester_selfstudy,
+         start_date) = marine.load_selfstudy_data()
         print("\nPrevious recording successfully loaded.")
-        show_record()
+        show_record(marine.my_modules, tahir.class_hours_by_name,
+                    tahir.experience_by_name)
         print("\nYou can now directly select option 6.")
+        return start_date
     except FileNotFoundError:
         print("\nNo previous recording was found. "
               "You are starting a new session.")
         print("Please run through the program until at least "
               "option 8 of the main menu to save.")
+        return None
 
 
-def main():
-    """Run the Study Planner menu until the user chooses 0."""
+def main(start_date):
+    """Run the Study Planner menu until the user chooses 0.
+    
+    start_date is the Monday of week 1, or None if it must be asked.
+    """
+    
     ects_by_name = marine.load_modules(MODULE_FILE)[0]
     if not ects_by_name:
         print("No modules available. Please check modules.txt.")
         return
+    if start_date is None:
+        start_date = marine.ask_start_date()
+    marine.semester_weeks = marine.build_semester_week(start_date)
     free_hours_by_day = {}  # filled with US6 and used later for US7
     choice = ""
     while choice != "0":
@@ -98,7 +112,8 @@ def main():
                     tahir.class_hours_by_name, tahir.experience_by_name)
                 marine.save_selfstudy_data(
                     marine.my_modules, tahir.class_hours_by_name,
-                    tahir.experience_by_name, marine.semester_selfstudy)
+                    tahir.experience_by_name, marine.semester_selfstudy,
+                    start_date)
         elif choice == "9":
             tahir.export_chart(marine.my_modules, marine.semester_selfstudy)
         elif choice == "0":
@@ -108,5 +123,4 @@ def main():
 
 
 if __name__ == "__main__":
-    load_previous_session()
-    main()
+    main(load_previous_session())

@@ -1,5 +1,7 @@
 """Functions for US-1, US-2 and US-8: module list, selection, records."""
 
+from datetime import date, timedelta
+
 import marcela
 
 # -----------------------------------------------------------------------------
@@ -42,7 +44,8 @@ def show_modules_info(module_file):
      module_name, skipped_line) = load_modules(module_file)
     if skipped_line > 0:
         print(f"Skipping {skipped_line} invalid line(s)")
-    print("\nBSc Business Information Technology - Semester 1: Assessment modules")
+    print("\nBSc Business Information Technology - Semester 1: "
+          "Assessment modules")
     for n in range(len(module_name)):
         print(f"{n+1}. {module_name[n]} - {ects_by_name[module_name[n]]} ECTS: "
               f"{description_by_name[module_name[n]]}")
@@ -128,7 +131,7 @@ def select_modules(module_file):
                 print()
     print("Your personalised module selection with the associated overall "
           "hours to be invested per module is:")
-    show_overall_hours(module_file)  # print function: modules + ECTS + overall hours
+    show_overall_hours(module_file)
     print("\nIf you wish to delete a module from your selection, "
           "select option 3 in the main menu.")
     return my_modules
@@ -142,100 +145,141 @@ def show_selected_modules(modules):
     """Print the personalised module selection, or an error if empty."""
 
     if not modules:
-        print("No module selected, please add modules with option 2 in the main menu.")
+        print("No module selected, please add modules with "
+              "option 2 in the main menu.")
     else:
         print(f"Your personalised module selection is: {modules}")
 
 
-# weeks in the semester with associated dates
-semester_weeks = {
-    1: "14/09-20/09",
-    2: "21/09-27/09",
-    3: "28/09-04/10",
-    4: "05/10-11/10",
-    5: "12/10-18/10",
-    6: "19/10-25/10",
-    7: "26/10-01/11",
-    8: "02/11-08/11",
-    9: "09/11-15/11",
-    10: "16/11-22/11",
-    11: "23/11-29/11",
-    12: "30/11-06/12",
-    13: "07/12-13/12",
-    14: "14/12-20/12",
-}
+def check_date(given_date):
+    """Return the date of a DD.MM.YYYY text, or None if it is invalid."""
 
+    parts = given_date.strip().split(".")
+    if len(parts) != 3 or len(parts[2] != 4):
+        return None
+    if not all(part.isdecimal() for part in parts):
+        return None
+    day, month, year = (int(part) for part in parts)
+    try:
+        return date(year, month, day)
+    except ValueError:  # for example 31.02.2026
+        return None
+
+
+def ask_start_date():
+    """Ask for the Monday of week 1 until is it valid. Return the date."""
+
+    while True:
+        asked_date = input("What is the date of the Monday of the first week "
+                           "of the semester? (DD.MM.YYYY, e.g. 14.09.2026) ")
+        start_date = check_date(asked_date)
+        if start_date is None:
+            print("Invalid date. Please use the format DD.MM.YYYY.")
+        elif start_date.weekday() != 0:
+            print("This date is not a Monday. Please enter the Monday "
+                  "of the first week.")
+        else:
+            return start_date
+
+
+def build_semester_weeks(start_date):
+    """Return a dictionary {week number: "DD/MM-DD/MM} for the semester."""
+
+    weeks = {}
+    for index in range(marcela.WEEKS_FOR_SELF_STUDY):
+        monday = start_date + timedelta(weeks = index)
+        sunday = monday + timedelta(days = 6)
+        weeks[index + 1] = f"{monday:%d/%m}-{sunday:%d/%m}"
+    return weeks
+
+
+semester_weeks = {}  # filled in main.py with build_semester_weeks()
 
 semester_selfstudy = {}
+
+
+def show_weeks():
+    """Print the table of the semester weeks with their dates."""
+
+    print(f"{"Week":<6}{"Dates":<14}")
+    print("-"*20)
+    for week, date in semester_weeks.items():
+        print(f"{week:<6}{date:<14}")
+    print(f"{0:<6}{"exit":<14}")
+
+
+def ask_week():
+    """Ask for a week number until is it valid. Return it (0 = exit)."""
+
+    while True :
+        show_weeks()
+        week_to_record = int(input("For which week would you like to record your "
+                                    "effective self-study hours? "
+                                    "(type in only the week number) ").strip())
+        week = int(week_to_record) if week_to_record.isdecimal() else -1  # -1 not an acceptable number
+        if week != 0 and week not in semester_weeks:
+            print(f"\nInvalid week number, please enter a whole number "
+                  f"between {min(semester_weeks)} and {max(semester_weeks)}.")
+        else:
+            return week
+
+
+def ask_finished(week):
+    """Ask fi the self-study of the week is done. Return True or False."""
+
+    while True:
+        finished = input(f"Are you finished with your self-study for week "
+                         f"{week}? yes/no ").strip().lower()
+        if finished in ("yes", "no"):
+            return finished == "yes"
+        print("Invalid answer. Please answer only by yes or no.")
+
+
+def ask_hours(module, week_to_record):
+    """Ask for hours studied for one module. Return a valid number."""
+
+    while True:
+        answer = input(f"How many hours of self-study would you like "
+                      f"to record for {module} for week {week_to_record}? "
+                      f"(please enter only up to 2 decimals) ")
+        try:
+            hours = float(answer.strip().replace(",","."))
+        except ValueError:
+            print("Invalid self-study input. "
+                  "Please enter a number, for example 2.5.")
+            continue
+        if hours < 0:
+            print("Your self-study time cannot be negative.")
+        elif hours > 168:
+            print("That's more hours than there are in a week, "
+                   "are you sure you haven't made a typo?")
+        else:
+            return round(hours, 2)
 
 
 def record_effective_selfstudy(selected_module):
     """Ask for a week and the hours studied per selected module.
 
     Store the hours in semester_selfstudy, replacing an earlier
-    record of the same week. Return the recorded week and the
-    dictionary with all recorded weeks.
+    record of the same week. Return the recorded week, or None if
+    nothing to record.
     """
 
-    week_to_record = -1
-    continue_recorded = True
     print("Weekly record of self-study hours.")
-    while continue_recorded:
-        print(f"{"Week":<6}{"Dates":<14}")
-        print("-"*20)
-        for key, value in semester_weeks.items():
-            print(f"{key:<6}{value:<14}")
-        print(f"{0:<6}{"exit":<14}")
-
-        try:
-            week_to_record = int(input("For which week would you like to record your "
-                                       "effective self-study hours? (type in only the week number) ").strip())
-        except ValueError:
-            print(f"\nInvalid week number, please enter a whole number between"
-                  f" {min(semester_weeks)} and {max(semester_weeks)}.")
-            week_to_record = -1
-            continue
-
-        if week_to_record == 0:
-            print("Exiting self-study hours per week recording.")
-            continue_recorded = False
-        elif week_to_record not in semester_weeks:
-            print(f"Invalid week number, please select a number between "
-                  f"{min(semester_weeks)} and {max(semester_weeks)}.")
-        else:
-            finished = ""
-            while finished != "yes" and finished != "no":
-                finished = input(f"Are you finished with your self-study for week "
-                               f"{week_to_record}? yes/no ").strip().lower()
-                if finished != "yes" and finished != "no":
-                    print("Invalid answer. Please answer only by yes or no.")
-            if finished == "no":
-                print(f"\nCome back to record your hours when you are finished with "
-                      f"your self-study for week {week_to_record}.")
-                continue_recorded = False
-            elif finished == "yes":
-                print("\nGood job! Let's record your self-study hours.\n")
-                recorded_weekly_hours = {}
-                for module in selected_module:
-                    good_answer = False
-                    while not good_answer:
-                        try:
-                            hours = float(input(f"How many hours of self-study would you like "
-                                                f"to record for {module} for week {week_to_record}? "
-                                                f"(please enter only up to 2 decimals) ").strip().replace(",","."))
-                            if hours < 0:
-                                print("Your self-study time cannot be negative.")
-                            elif hours > 168:
-                                print("That's more hours than there are in a week, "
-                                      "are you sure you haven't made a typo?")
-                            else:
-                                recorded_weekly_hours[module] = round(hours, 2)
-                                good_answer = True
-                        except ValueError:
-                            print("Invalid self-study input. Please enter a number, for example 2.5.")
-                semester_selfstudy[week_to_record] = recorded_weekly_hours
-                continue_recorded = False
-    return week_to_record, semester_selfstudy
+    week_to_record = ask_week()
+    if week_to_record == 0:
+        print("Exiting self-study hours per week recording.")
+        return None
+    if not ask_finished(week_to_record):
+        print(f"\nCome back to record your hours when you are finished "
+              f"with your self-study for week {week_to_record}.")
+        return None
+    print("\nGood job! Let's record your self-study hours.\n")
+    recorded_weekly_hours = {}
+    for module in selected_module:
+        recorded_weekly_hours[module] = ask_hours(module, week_to_record)
+    semester_selfstudy[week_to_record] = recorded_weekly_hours
+    return week_to_record
 
 
 def show_planned_effective_selfstudy(selected_module,
@@ -248,7 +292,7 @@ def show_planned_effective_selfstudy(selected_module,
     effective self-study hours.
     """
 
-    week, semester_selfstudy = record_effective_selfstudy(selected_module)
+    week = record_effective_selfstudy(selected_module)
     if week is None:
         return
     
@@ -264,6 +308,13 @@ def show_planned_effective_selfstudy(selected_module,
                 print(f"For {module}, you were supposed to invest "
                       f"{supposed:.2f} hours of self study and you "
                       f"effectively invested {effective:.2f} hours.")
+                if supposed <= effective:
+                    print(f"Well done! You have studied enough for {module} "
+                          f"for week {week}.")
+                else:
+                    print(f"Your effective self-study hours for {module} "
+                          f"for week {week} was insufficent. "
+                          "Be careful not to fall behind!")
             else:
                 print(f"{module}: {effective:.2f} hours recorded. No planned "
                       "hours yet, please complete option 4.")
@@ -273,15 +324,19 @@ def show_planned_effective_selfstudy(selected_module,
 def save_selfstudy_data(selected_module,
                         class_hours_by_name,
                         experience_by_name,
-                        semester_selfstudy):
-    """Write the selection, class hours, experience and records.
+                        semester_selfstudy,
+                        start_date):
+    """Write the start date, selection, class hours, experience and records.
 
     Save everything to selfstudy_records.txt so that the next program
     start can load it again.
     """
 
     with open("selfstudy_records.txt", "w", encoding="utf-8") as outfile:
-        outfile.write("Your selected modules are:\n")
+        outfile.write("Your semester starts on:\n")
+        outfile.write(f"{start_date:%d.%m.%Y}\n")
+        
+        outfile.write("\nYour selected modules are:\n")
         for module in selected_module:
             outfile.write(f"{module}\n")
 
@@ -308,13 +363,15 @@ def load_selfstudy_data():
     """Load saved data session from selfstudy_records.txt.
 
     Return the selected modules, the class hours, the experience
-    levels and the recorded self-study hours per week.
+    levels, the recorded self-study hours per week and the start date
+    of the semester (None if the file has no valid date).
     """
 
     selected_module = []
     class_hours_by_name = {}
     experience_by_name = {}
     semester_selfstudy = {}
+    start_date = None
 
     current_selection = ""
     with open("selfstudy_records.txt", "r", encoding="utf-8") as infile:
@@ -322,6 +379,8 @@ def load_selfstudy_data():
             line = line.strip()
             if line == "":
                 continue
+            elif line == "Your semester starts on:":
+                current_selection = "start_date"
             elif line == "Your selected modules are:":
                 current_selection = "modules"
             elif line == "The class hours are:":
@@ -346,4 +405,4 @@ def load_selfstudy_data():
                     module, hours = line.split(":")
                     semester_selfstudy[week][module] = float(hours)
     return (selected_module, class_hours_by_name,
-            experience_by_name, semester_selfstudy)
+            experience_by_name, semester_selfstudy, start_date)
