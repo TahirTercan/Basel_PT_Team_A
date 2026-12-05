@@ -82,7 +82,7 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 
 ---
 #### US-5: View Self-Study Hours per Module and Week
-**As a** student, **I want** to see how many hours of self-study each module requires per semester and per week, **so that** I can plan my week realistically. 
+**As a** student, **I want** to see how many hours of self-study each module requires per semester and per week, **so that** I can plan my week realistically.
 
 **Acceptance criteria**
 - When the student selects the option to view self-study hours in the main menu, the program will display the list of modules from the personalised selection, together with the class hours and the experience level entered by the student in US-4.
@@ -91,9 +91,9 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the totals are calculated from the unrounded values.
 - "No previous experience" is an explicit option (0%) and is different from not having entered any experience level.
 - **Given** Math represents 3 ECTS and 19.50 hours of class per semester (1.5 per week), **when** the student selects intermediate experience, **then** the program will display 49.35 hours of self-study per semester and 3.53 hours per week.
-- **Given** the personalised selection contains Math (3 ECTS, 19.50 hours of class, intermediate experience) and Programming (6 ECTS, 39.00 hours of class, no previous experience), **when** the student views the self-study hours, **then** the program will display 49.35 hours per semester and 3.53 hours per week for Math, 141.00 hours per semester and 10.07 hours per week for Programming, and a total of 190.35 hours per semester and 13.60 hours per week.
-- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will display a message asking the student to complete option 4 "Data missing. Please complete it with option 4", and the module will not be included in the totals.
-- **However**, **given** no modules are selected, **then** the program will display a message asking the student to add modules first (option 2)
+- **Given** the personalised selection contains Math (3 ECTS, 19.50 hours of class per semester, intermediate experience) and Programming (6 ECTS, 39.00 hours of class per semester, no previous experience), **when** the student views the self-study hours, **then** the program will display 49.35 hours per semester and 3.53 hours per week for Math, 141.00 hours per semester and 10.07 hours per week for Programming, and a total of 190.35 hours per semester and 13.60 hours per week.
+- **However**, **given** a module was selected but its class hours or experience level were not entered, **then** the program will display the message "<module>: data missing. Please complete it with option 4.", and the module will not be included in the totals. If no module has complete data, the program will display the message "No module has complete data yet." and no totals.
+- **However**, **given** no modules are selected, **then** the program will display a message asking the student to add modules first (option 2).
 
 ---
 #### US-6: Enter Weekly availability to assess self-study time
@@ -118,24 +118,31 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - When the student selects the option to get a study plan in the main menu, the program will display a weekly plan with, for each day from Monday to Sunday, the modules to study and the hours assigned to each of them.
 - The weekly self-study hours of each module (US-5, unrounded values) will be distributed over the free hours of each day (US-6), and the hours assigned to a day will never exceed the free hours of that day.
 - Only modules with class hours and experience level completed (US-4) are included in the plan.
-- The program will display, for each day, the total hours planned and the free hours that remain, and, for each module, the total hours planned for the week, so the student can check that they match the weekly self-study hours of US-5.
+- The program will display, for each day, the hours assigned to each module and the free hours that remain, and, for each module, the total hours planned for the week, so the student can check that they match the weekly self-study hours of US-5.
 - A day with no hours planned will be displayed as "no study planned", together with its remaining free hours.
 - All values will be displayed rounded to 2 decimal places using the round-half-up rule, while the plan is calculated from the unrounded values.
-- **Given** Math needs 3.53 hours per week (3 ECTS, 19.50 hours of class, intermediate experience) and Programming needs 10.07 hours per week (6 ECTS, 39.00 hours of class, no previous experience), **when** the student has 17.50 free hours per week (2.5 hours from Monday to Friday, 3 hours on Saturday and 2 hours on Sunday), **then** the program will display the following plan:
+- The plan is filled from Monday to Sunday. On each day, the modules are planned in the order of the personalised selection: each module gets the hours it still needs, or the free hours that are left that day, whichever is smaller.
+- If the free hours of the week are not enough, the hours of a module that do not fit will be displayed as "could not be planned".
+- **Given** Math needs 3.53 hours per week (3 ECTS, 19.50 hours of class per semester, intermediate experience) and Programming needs 10.07 hours per week (6 ECTS, 39.00 hours of class per semester, no previous experience), **when** the student has 17.50 free hours per week (2.5 hours from Monday to Friday, 3 hours on Saturday and 2 hours on Sunday), **then** the program will display the following plan:
   - Monday: Math 2.50 hours, 0.00 hours remaining.
-  - Tuesday: Math 1.03 hours and Programming 1.47 hours, 0.00 hours remaining.
+  - Tuesday: Math 1.03 hours and Programming 1.48 hours, 0.00 hours remaining.
   - Wednesday, Thursday and Friday: Programming 2.50 hours each, 0.00 hours remaining.
-  - Saturday: Programming 1.11 hours, 1.89 hours remaining.
+  - Saturday: Programming 1.10 hours, 1.90 hours remaining.
   - Sunday: no study planned, 2.00 hours remaining.
-  - Total planned: 13.60 hours (Math 3.53 hours, Programming 10.07 hours)
-  - Free hours remaining: 3.90 free hours remaining.
+  - Math: 3.53 hours, Programming: 10.07 hours.
+  - Total planned: 13.60 hours.
+  - Free hours remaining: 3.90 hours.
 - **Given** the same modules, **when** the student has 1 free hour from Monday to Friday and 0 hours on Saturday and Sunday, **then** the program will display the following plan:
   - Monday, Tuesday and Wednesday: Math 1.00 hours each, 0.00 hours remaining.
-  - Thursday: Math 0.53 hours and Programming 0.47 hours, 0.00 hours remaining.
+  - Thursday: Math 0.53 hours and Programming 0.48 hours, 0.00 hours remaining.
   - Friday: Programming 1.00 hours, 0.00 hours remaining.
   - Saturday and Sunday: no study planned, 0.00 hours remaining.
-  - Total planned: 5.00 hours (Math 3.53 h, Programming 1.47 hours)
-  - Free hours remaining: 0.00 hours (8.60 hours of Programming could not be planned)
+  - Math: 3.53 hours, Programming: 1.48 hours.
+  - 8.60 hours of Programming could not be planned.
+  - Total planned: 5.00 hours.
+  - Free hours remaining: 0.00 hours.
+- Because the values are rounded only for display, the hours shown for a day can differ by 0.01 from the free hours of that day.
+- **However**, **given** no modules are selected, no free hours have been entered, or no module has its class hours and experience level completed, **then** the program will display a message asking the student to select modules (option 2), enter the free hours (option 6) or complete the module data (option 4), and no plan will be created.
 
 ---
 #### US-8: Record weekly studied hours
@@ -278,7 +285,8 @@ The program asks again until the class hours are 0 or more and the class hours p
 The program only includes a module in the calculation when both class hours and experience level are given. Otherwise it shows an error message and skips the module:
 
 	```python
-	if module not in class_hours_by_name or module not in experience_by_name:
+	if (module not in class_hours_by_name
+	        or module not in experience_by_name):
 		print(f"{module}: data missing. Please complete it with option 4.")
 		continue
 	```
@@ -298,7 +306,7 @@ The program asks again for the same day until the free hours are a number betwee
 		else:
 			hours = value
 	```
-This rejects letter, special characters, a comma (eg: 1,5), empty input, negative numbers, numbers > 24 and numbers that are not a multiple of 0.5 (eg: 2.25)
+This rejects letters, special characters, a comma (e.g. 1,5), empty input, negative numbers, numbers > 24 and numbers that are not a multiple of 0.5 (e.g. 2.25).
 
 - **Weekly study plan (US-7):**
 The program only creates the plan when modules are selected, the free hours are entered and at least one module has complete data. Otherwise it shows an error message and returns to the main menu:
@@ -313,10 +321,11 @@ The program only creates the plan when modules are selected, the free hours are 
 		return
 
 	if len(need_by_module) == 0:
-		print("No module has complete data yet. Please complete it with option 4.")
+		print("No module has complete data yet. "
+		      "Please complete it with option 4.")
 		return
 	```
-This presents the plan from being created without modules, free hours or complete module data.
+This prevents the plan from being created without modules, free hours or complete module data.
 
 - **Record self-study hours (US-8):**
 The program asks for which week the user wants to record self-study hours.

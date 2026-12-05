@@ -16,14 +16,14 @@ DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday",
 
 
 def round_half_up(value):
-    """Return value rounded to 2 decimals, 0.005 always goes up"""
-    # the small number corrects computer errors.
+    """Return value rounded to 2 decimals, 0.005 always goes up."""
+    # the small number corrects computer errors (eg: 3.55 is 3.549)
     return round(value + 0.000001, 2)
 
 
 def self_study_per_semester(module, module_file,
                             class_hours_semester, experience_level):
-    """Return self-study hours/module for the semester"""
+    """Return self-study hours/module for the semester."""
     import marine
     # Marine's function: {module: ECTS * 30}
     workload_by_module = marine.hours_per_modules(module_file)
@@ -35,7 +35,7 @@ def self_study_per_semester(module, module_file,
 
 
 def self_study_per_week(hours_semester):
-    """Return the self-study hours of one week"""
+    """Return the self-study hours of one week."""
     return hours_semester / WEEKS_FOR_SELF_STUDY
 
 # --- US-5: View Self-Study Hours per Module and Week
@@ -176,7 +176,7 @@ def enter_free_hours(total_self_study_week):
 
     if total_self_study_week == 0:
         print("No self-study total available. "
-            "Please complete the module data first with option 4.")
+              "Please complete the module data first with option 4.")
     else:
         difference = total_free - total_self_study_week
         if difference >= 0:
