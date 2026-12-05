@@ -50,11 +50,11 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 **As a** student, **I want** to remove a selected module, **so that** I can correct a wrong entry without re-entering everything again. 
 
 **Acceptance criteria**
-- When option 3 is selected in the main menu, the selected modules are displayed as a numbered list in the format "Number. Name of the module", followed by the question "Number of the module to remove (or done):".
-- A valid input is a number from this list. After removing, the message "Removed: Name of the module" and the remaining selection are displayed, and the question is asked again. Entering "done" returns to the main menu.
+- When option 3 is selected in the main menu, the selected modules are displayed as a numbered list in the format "Number. Name of the module", followed by the question "Number of the module to remove (or 0 to exit):".
+- A valid input is a number from this list. After removing, the message "Removed: Name of the module" and the remaining selection are displayed, and the question is asked again. Entering "0" returns to the main menu.
 - The class hours and the experience of a removed module are removed as well, so US-5 no longer counts it.
 - **Given** the selection is 1. Mathematics_1 and 2. Statistics_1, **when** the student enters 2, **then** the message "Removed: Statistics_1" and the remaining selection "1. Mathematics_1" are displayed, and the question is asked again.
-- **However, given** the student enters a number that is not in the list for example 3 or 0, text instead of a number, or nothing, **then** the message "This module is not in your selection." is displayed and the question "Number of the module to remove (or done):" is asked again.
+- **However, given** the student enters a number that is not in the list for example 3, text instead of a number, or nothing, **then** the message "This module is not in your selection." is displayed and the question "Number of the module to remove (or 0 to exit):" is asked again.
 - **However, given** the student removes the last module of the selection, **then** the messages "Removed: Name of the module" and "No modules selected." are displayed and the program displays the main menu.
 - **However, given** no modules were selected previously, **then** the message “No modules selected. Please add modules with option 2.” is displayed and the main menu is shown again.
 

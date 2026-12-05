@@ -8,8 +8,8 @@ def remove_module(selected_modules):
     while len(selected_modules) > 0:
         for i in range(len(selected_modules)):
             print(f"{i+1}. {selected_modules[i]}")
-        answer = input("\nNumber of the module to remove (or done): ")
-        if answer == "done":
+        answer = input("\nNumber of the module to remove (or 0 to exit): ")
+        if answer == "0":
             return # return back to main menu
         count_selection = len(selected_modules)
         highest = str(count_selection)
