@@ -381,7 +381,6 @@ Basel_PT_Team_A/
 ├── marcela.py          	# US-5, US-6, US-7
 ├── tahir.py            	# US-3, US-4, US-9
 ├── modules.txt         	# assessement modules (input data file)
-├── selfstudy_records.txt	# example of a generated recorded self-study hours (output file)
 ├── meeting-notes.md    	# our notes, deadlines and objectives for the duration of the project
 └── README.md           	# project description and milestones
 ```
