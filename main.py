@@ -22,7 +22,9 @@ MODULE_FILE = "modules.txt"
 
 
 def show_record(selected_module, class_hours_by_name, experience_by_name):
-    """Print modules, class hours and experience level from selfstudy_records.txt."""
+    """Print modules, class hours and experience level
+    from selfstudy_records.txt.
+    """
 
     print("Your modules from last session are:")
     for module in selected_module:
@@ -31,7 +33,7 @@ def show_record(selected_module, class_hours_by_name, experience_by_name):
                   f"experience level: {experience_by_name[module]}.")
         else:
             print(f"{module} - class hours and experience level are missing, "
-                  "please complete optin 4.")
+                  "please complete option 4.")
 
 
 def load_previous_session():
@@ -63,10 +65,10 @@ def load_previous_session():
 
 def main(start_date):
     """Run the Study Planner menu until the user chooses 0.
-    
+
     start_date is the Monday of week 1, or None if it must be asked.
     """
-    
+
     ects_by_name = marine.load_modules(MODULE_FILE)[0]
     if not ects_by_name:
         print("No modules available. Please check modules.txt.")
