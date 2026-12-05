@@ -8,8 +8,8 @@ def remove_module(selected_modules):
     while len(selected_modules) > 0:
         for i in range(len(selected_modules)):
             print(f"{i+1}. {selected_modules[i]}")
-        answer = input("\nNumber of the module to remove (or done): ")
-        if answer == "done":
+        answer = input("\nNumber of the module to remove (or 0 to exit): ")
+        if answer == "0":
             return # return back to main menu
         count_selection = len(selected_modules)
         highest = str(count_selection)
@@ -34,12 +34,12 @@ def remove_module(selected_modules):
 class_hours_by_name = {} 
 experience_by_name = {}
 
-def enter_class_hours(selected_modules, ects_by_name):
+def enter_class_hours(selected_modules, hours_by_module):
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
         return # return back to main menu
     for module in selected_modules:
-        workload_semester = int(ects_by_name[module]) * 30
+        workload_semester = hours_by_module[module]
         try: 
             hours_per_week = float(input(f"{module} - class hours per week: "))
         except ValueError:
@@ -70,7 +70,8 @@ def enter_class_hours(selected_modules, ects_by_name):
         elif experience == 3:
             experience_name = "high"
         hours_per_semester = 13 * hours_per_week
-        print(f"{module}: {hours_per_week:.2f} h per week, {hours_per_semester:.2f} h per semester, experience: {experience_name}")
+        print(f"{module}: {hours_per_week:.2f} h per week," +
+              f" {hours_per_semester:.2f} h per semester, experience: {experience_name}")
         #writing in dict for -> us 5
         class_hours_by_name[module] = hours_per_week 
         experience_by_name[module] = experience

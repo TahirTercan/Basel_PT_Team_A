@@ -89,7 +89,8 @@ def main(start_date):
         elif choice == "3":
             tahir.remove_module(marine.my_modules)
         elif choice == "4":
-            tahir.enter_class_hours(marine.my_modules, ects_by_name)
+            hours_by_module = marine.hours_per_modules(MODULE_FILE)
+            tahir.enter_class_hours(marine.my_modules, hours_by_module)
         elif choice == "5":
             marcela.view_self_study(
                 marine.my_modules, MODULE_FILE,
