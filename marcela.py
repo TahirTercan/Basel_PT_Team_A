@@ -17,6 +17,7 @@ DAYS_OF_WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday",
 
 def round_half_up(value):
     """Return value rounded to 2 decimals, 0.005 always goes up"""
+    # the small number corrects computer errors.
     return round(value + 0.000001, 2)
 
 
@@ -42,10 +43,12 @@ def self_study_per_week(hours_semester):
 
 def view_self_study(selected_modules, module_file,
                     class_hours_by_name, experience_by_name):
-    """Showhe self-study hours of each module and the totals (US-5).
+    """Show the self-study hours of each module and the totals (US-5).
+
     Modules without class hours or experience level are skipped.
     Return the exact (not rounded) totals per semester and per week,
-    or 0, 0 if there are no modules selected."""
+    or 0, 0 if there are no modules selected.
+    """
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
         return 0, 0  # return back to main menu
@@ -79,7 +82,7 @@ def view_self_study(selected_modules, module_file,
 
     if counted_modules > 0:
         print(f"Total: {round_half_up(total_semester):.2f} "
-              f"hours per semester, "
+              "hours per semester, "
               f"{round_half_up(total_week):.2f} hours per week")
     else:
         print("No module has complete data yet.")
@@ -90,15 +93,18 @@ def view_self_study(selected_modules, module_file,
 def total_self_study_per_week(selected_modules, module_file,
                               class_hours_by_name, experience_by_name):
     """Return total self-study hours per week of all modules.
+
     Only modules with class hours and experience level are counted.
-    Nothing is printed (US-6 uses this total)."""
+    Nothing is printed (US-6 uses this total).
+    """
     total_week = 0
 
     for module in selected_modules:
         if module in class_hours_by_name and module in experience_by_name:
             class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES
+            level = experience_by_name[module]
             hours_semester = self_study_per_semester(module, module_file,
-                                                     class_hours, experience_by_name[module])
+                                                     class_hours, level)
             total_week += self_study_per_week(hours_semester)
 
     return total_week
@@ -107,14 +113,17 @@ def total_self_study_per_week(selected_modules, module_file,
 def self_study_per_week_by_module(selected_modules, module_file,
                                   class_hours_by_name, experience_by_name):
     """Return a dictionary {module: self-study hours per week}.
-    Only modules with class hours and experience level included."""
+
+    Only modules with class hours and experience level included.
+    """
     week_hours_by_module = {}
 
     for module in selected_modules:
         if module in class_hours_by_name and module in experience_by_name:
             class_hours = class_hours_by_name[module] * WEEKS_FOR_LECTURES
-            hours_semester = self_study_per_semester(module, module_file, 
-                                                     class_hours, experience_by_name[module])
+            level = experience_by_name[module]
+            hours_semester = self_study_per_semester(module, module_file,
+                                                     class_hours, level)
             week_hours_by_module[module] = self_study_per_week(hours_semester)
 
     return week_hours_by_module
@@ -124,7 +133,9 @@ def self_study_per_week_by_module(selected_modules, module_file,
 
 def ask_free_hours(day):
     """Ask free hours of one day until the input is valid.
-    Valid input: 0 to 24, in steps of 0.5. Return that number."""
+
+    Valid input: 0 to 24, in steps of 0.5. Return that number.
+    """
     hours = -1  # start value that is not valid
     while hours < 0:
         answer = input(f"Free hours on {day}: ")
@@ -144,9 +155,11 @@ def ask_free_hours(day):
 
 def enter_free_hours(total_self_study_week):
     """Ask free hours of each day and compare them with the self-study.
+
     Show the free hours per day and the weekly total, and say if the free
     time is enough for total_self_study_week (from US-5).
-    Return a dictionary {day: free hours} for the study plan (US-7)."""
+    Return a dictionary {day: free hours} for the study plan (US-7).
+    """
     free_hours_by_day = {}  # empty dictionary for the free hours/day
     total_free = 0
 
@@ -159,27 +172,28 @@ def enter_free_hours(total_self_study_week):
     for day in DAYS_OF_WEEK:
         print(f"{day}: {round_half_up(free_hours_by_day[day]):.2f} hours")
     print(f"\nTotal free time: {round_half_up(total_free):.2f} "
-          f"hours per week")
+          "hours per week")
 
     if total_self_study_week == 0:
         print("No self-study total available. "
-        "Please complete the module data first with option 4.")
+            "Please complete the module data first with option 4.")
     else:
         difference = total_free - total_self_study_week
         if difference >= 0:
             print(f"The free time is enough, {round_half_up(difference):.2f} "
-                  f"hours left over.")
+                  "hours left over.")
         else:
             missing = -difference
             print(f"The free time is not enough, {round_half_up(missing):.2f} "
-                  f"hours missing.")
+                  "hours missing.")
     return free_hours_by_day
 
 # --- US-7: Generate a Personalised Weekly Study Plan
 
 
-def create_study_plan(selected_modules, module_file, 
-                      class_hours_by_name, experience_by_name, free_hours_by_day):
+def create_study_plan(selected_modules, module_file,
+                      class_hours_by_name, experience_by_name,
+                      free_hours_by_day):
     """Print the weekly study plan, day by day, using the free hours."""
     if len(selected_modules) == 0:
         print("No modules selected. Please add modules with option 2.")
@@ -189,19 +203,21 @@ def create_study_plan(selected_modules, module_file,
         print("No free hours entered. Please enter them first with option 6.")
         return
 
-# step 1:
-    need_by_module = self_study_per_week_by_module(selected_modules, module_file, 
-                                                   class_hours_by_name, experience_by_name)
+    # step 1:
+    need_by_module = self_study_per_week_by_module(
+        selected_modules, module_file,
+        class_hours_by_name, experience_by_name)
     planned_by_module = {}
 
     if len(need_by_module) == 0:
-        print("No module has complete data yet. Please complete it with option 4.")
+        print("No module has complete data yet. "
+              "Please complete it with option 4.")
         return
 
     for module in need_by_module:
         planned_by_module[module] = 0
 
-# step 2: go through the week, day by day, and give each module its hours
+    # step 2: go through the week, day by day, and give each module its hours
     print("Weekly study plan:")
     total_free_left = 0
 
@@ -211,7 +227,8 @@ def create_study_plan(selected_modules, module_file,
         print(f"{day}:", end="")
 
         for module in need_by_module:
-            if round_half_up(need_by_module[module]) > 0 and round_half_up(free_left) > 0:
+            if (round_half_up(need_by_module[module]) > 0
+                    and round_half_up(free_left) > 0):
                 hours = need_by_module[module]
                 if free_left < hours:
                     hours = free_left
@@ -230,14 +247,15 @@ def create_study_plan(selected_modules, module_file,
         print(f", {round_half_up(free_left):.2f} hours remaining.")
         total_free_left += free_left
 
-# step 3: totals of the week
+    # step 3: totals of the week
     print("\nTotal planned for the week:")
     for module in planned_by_module:
-        print(f"{module}: {round_half_up(planned_by_module[module]):.2f} hours")
+        planned = round_half_up(planned_by_module[module])
+        print(f"{module}: {planned:.2f} hours")
         if round_half_up(need_by_module[module]) > 0:
             print(f"{round_half_up(need_by_module[module]):.2f} "
                   f"hours of {module} could not be planned.")
 
-    print(f"\nTotal planned: {round_half_up(sum(planned_by_module.values())):.2f} "
-          f"hours")
+    total_planned = sum(planned_by_module.values())
+    print(f"\nTotal planned: {round_half_up(total_planned):.2f} hours")
     print(f"Free hours remaining: {round_half_up(total_free_left):.2f} hours")
