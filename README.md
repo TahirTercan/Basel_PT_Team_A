@@ -16,7 +16,7 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 
 | Role | Description |
 |------|-------------|
-| **Student** | A part-time BSc BIT student who works alongside the degree programme and plans the weekly self-study for the modules of the current semester. |
+| **Student** | A part-time BSc BIT student who works alongside the degree program and plans the weekly self-study for the modules of the current semester. |
 
 
 ### 📖 User Stories
@@ -153,13 +153,16 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 - The number of the week and if the self-study is finished for said week will be asked of the student. Only if the studying is done, will the student be able to record how many hours of self-study was done per module for the chosen week.
 - The amount of self-study hours the student should have invested per module per week will be displayed, as well as the previously recorded self-studied hours for the week, allowing the student to compare the two and see if the invested time was sufficient or not.
 - After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised modules selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. In the format:"  
+	Your semester start on:
+	DD.MM.YYYY
+
 	Your selected modules are:  
 	modules  
 
 	The class hours are:  
 	module: class hours 
 
-	Your experience lever are:  
+	Your experience level are:  
 	module: experience  
 
 
@@ -167,14 +170,17 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 
 	Week: nb of week  
 	module:hours"   
-E.g.:“  
+E.g.:“
+	Your semester starts on:
+	14.09.2026
+
 	Your selected modules are:  
 	Mathematics_1 
 
 	The class hours are:  
 	Mathematics_1: 1.5 
 
-	Your experience lever are:  
+	Your experience level are:  
 	Mathematics_1: 2 
 
 
@@ -260,7 +266,7 @@ The main menu accepts only the options 0 to 9. Every other input shows a message
 The program asks the user to input the number of a module to add it to the personalised selection.
 
 	```python
-	if not selection.isdigit():
+	if not selection.isdecimal():
             print("Invalid choice. Please select a number from the list.\n")
 	```
 	This rejects input that are not numbers.
@@ -330,12 +336,10 @@ This prevents the plan from being created without modules, free hours or complet
 - **Record self-study hours (US-8):**
 The program asks for which week the user wants to record self-study hours.
 	```python
-	try:
-        week_to_record=int(input("For which week would you like to record your effective self-study hours? (type in only the week number) ").strip())
-    except ValueError:
-        print(f"\nInvalid week number, please enter a whole number between {min(semester_weeks)} and {max(semester_weeks)}.")
-        week_to_record=-1
-        continue
+	week = int(week_to_record) if week_to_record.isdecimal() else -1
+        if week != 0 and week not in semester_weeks:
+            print(f"\nInvalid week number, please enter a whole number "
+                  f"between {min(semester_weeks)} and {max(semester_weeks)}.")
 	```
 	This tries for an input that would present an error, here an input that would not be a integer, allowing the program to reject an invalid input.
 
@@ -408,8 +412,9 @@ Basel_PT_Team_A/
 
 ### Libraries Used
 
-- Standard library only 
+- Standard library
 - External matplotlib library, used for the bar chart in US-9
+- Datetime library, used for the semester weeks in US-8
 
 ### Use of AI
 

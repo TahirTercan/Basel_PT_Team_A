@@ -219,7 +219,7 @@ def create_study_plan(selected_modules, module_file,
     for module in need_by_module:
         planned_by_module[module] = 0
 
-    # step 2: go through the week, day by day, 
+    # step 2: go through the week, day by day,
     # and give each module its hours.
     print("Weekly study plan:")
     total_free_left = 0
