@@ -116,6 +116,14 @@ Let’s aim for 29. Nov.
 - polish the code according to PEP8 guidelines
 - implement Phillip's advice
 
+## Meeting Notes 06.12.2026 - Meeting #10
+
+### Done
+- Implemented the changes suggested by Phillip in the coaching session.
+- Checked the code against the PEP 8 guidelines and fixed the issues found (line length, comments, imports, final newline).
+- Tested the program and confirmed it works as described in the README.md.
+- Finalized the presentation.
+
 ## How we collaborate
 - MS Teams
 - Whatsapp

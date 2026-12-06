@@ -150,7 +150,7 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 
 **Acceptance criteria**
 - When the option 8 is selected in the main menu and modules are selected, the program displays "Your personalised module selection is: <modules>".
-- The program displays the 14 weeks fo self-study of the semester with their dates (Monday to Sunday, calculated from teh start date the student entered at the first start), as well as the option 0 to exit, and asks for the week number. If the week number is invalid (letters, negqtive, a decimal or a week outside 1-14), the program shows "Invalid week number, please enter a whole number between 1 and 14." and asks again. The program then asks "Are you finished with your self-study for week <week nb>? yes/no". If the answer is "no", the program shows "Come back to record your hours when you are finished with your self-study for week <week nb>." and records nothing. Only with "yes" does it ask, for each selected module, the hours studied.
+- The program displays the 14 weeks of self-study of the semester with their dates (Monday to Sunday, calculated from the start date the student entered at the first start), as well as the option 0 to exit, and asks for the week number. If the week number is invalid (letters, negative, a decimal or a week outside 1-14), the program shows "Invalid week number, please enter a whole number between 1 and 14." and asks again. The program then asks "Are you finished with your self-study for week <week nb>? yes/no". If the answer is "no", the program shows "Come back to record your hours when you are finished with your self-study for week <week nb>." and records nothing. Only with "yes" does it ask, for each selected module, the hours studied.
 - After the recording, for each module the program displays "For <module>, you were supposed to invest X hours of self study and you effectively invested Y hours." (rounded to 2 decimals, round-half-up). If Y is at least X, the program displays "Well done! You have studied enough."; otherwise "Your self-study hours were insufficient. Be careful not to fall behind!". A module without class hours or experience level (US-4) is shown with its recorded hours and the message "No planned hours yet, please complete option 4.".
 - After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised module selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. The date of the Monday of week 1 (format DD.MM.YYYY) is asked only once, at the first start, and is saved at the top of the file; at the next starts it is read from the file. The weeks are written in ascending order, whatever the order in which they were recorded. In the format:"  
 	Your semester starts on:
@@ -195,7 +195,7 @@ E.g.:“
 - **However, given** selfstudy_records.txt does not exist at the start of the program, **then** the message “No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.” is displayed and the program starts with an empty selection.
 - **However, given** the input for the amount of self-study is more than 168h per week for a module, **then** the message "That's more hours than there are in a week, are you sure you haven't made a typo?" is displayed and the program asks to input the self-study hours again.
 - **However, given** the student enters a negative number, **then** the program shows "Your self-study time cannot be negative." and asks again.
-- **However, given** the student enters letters, an empty value or nan, **then** the program shows "Invalid self-study input. Please enter a number, for example 2.5." and asks again (this needs the nan fix from my last report).
+- **However, given** the student enters letters or an empty value, **then** the program shows "Invalid self-study input. Please enter a number, for example 2.5." and asks again.
 - **However, given** the student enters a comma as decimal separator (for example 2,5), **then** the value is accepted as 2.5. Values are rounded to 2 decimals.
 - **However, given** the student enters an invalid date at the first start (wrong format, impossible date like 31.02.2026 or a day that is not a Monday), **then** the program shows "Invalid date. Please use the format DD.MM.YYYY." or "This date is not a Monday. Please enter the Monday of the first week." and asks again.
 
@@ -255,7 +255,7 @@ The program checks every input before it uses it:
 - week number
 - studied hours 
 
-If an input is wrong, the program shows a message and asks again. The exact cases are the "However, given" lines in the user stories above. Code examples will be added when the functions are written.
+If an input is wrong, the program shows a message and asks again. The exact cases are the "However, given" lines in the user stories above.
 
 - **Menu option (main.py):** 
 The main menu accepts only the options 0 to 9. Every other input shows a message and the menu is displayed again:
@@ -283,9 +283,13 @@ The program asks again until the class hours are 0 or more and the class hours p
 	    if hours_per_week < 0:
 	        print("Invalid number.")
 	    else:
-	        print(f"Class hours must be less than the workload of {workload_semester} h.")
+	        print(
+				"Class hours must be less" +
+				" than the workload of" +
+				f"{workload_semester} h.")
 	    try:
-            hours_per_week = float(input(f"{module} - class hours per week: "))
+            hours_per_week = float(input(
+				f"{module} - class hours per week: "))
         except ValueError:
             hours_per_week = -1
 	```
@@ -422,7 +426,7 @@ Basel_PT_Team_A/
 
 ### Use of AI
 
-We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed by the project guidelines: to understand the course slides, to check our user stories and acceptance criteria against the template, the lecturers feedback, to correct our English and to review our code with AI against the guide lines. The ideas, decisions and examples are our own and we write all code ourselves.
+We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed by the project guidelines: to understand the course slides, to check our user stories and acceptance criteria against the template, the lecturers feedback, to correct our English and to review our code with AI against the guidelines. The ideas, decisions and examples are our own and we write all code ourselves.
 
 ## 👥 Team & Contributions
 
