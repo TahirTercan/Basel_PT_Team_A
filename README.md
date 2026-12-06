@@ -286,7 +286,7 @@ The program asks again until the class hours are 0 or more and the class hours p
 	        print(
 				"Class hours must be less" +
 				" than the workload of" +
-				f"{workload_semester} h.")
+				f" {workload_semester} h.")
 	    try:
             hours_per_week = float(input(
 				f"{module} - class hours per week: "))
@@ -367,6 +367,9 @@ The application reads and writes data using files:
 - **Output file:** `selfstudy_records.txt` — Written after every recorded week (US-8) and read at program start. One line per selected module and one line per recorded week and module.
 	- Example:
 		```
+		Your semester starts on:
+	    14.09.2026
+
 		Your selected modules are:
 		Mathematics_1
 

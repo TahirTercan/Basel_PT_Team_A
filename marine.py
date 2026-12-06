@@ -169,7 +169,7 @@ def check_date(given_date):
 
 
 def ask_start_date():
-    """Ask for the Monday of week 1 until is it valid. Return the date."""
+    """Ask for the Monday of week 1 until valid. Return the date."""
 
     while True:
         asked_date = input(
@@ -229,7 +229,10 @@ def ask_week():
 
 
 def ask_finished(week):
-    """Ask if the self-study of the week is done. Return True or False."""
+    """Ask if the self-study of the week is done.
+
+    Return True or False.
+    """
 
     while True:
         finished = input(f"Are you finished with your self-study for week "
