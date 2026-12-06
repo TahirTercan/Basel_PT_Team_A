@@ -106,7 +106,7 @@ def self_study_per_week_by_module(selected_modules, module_file,
                                   class_hours_by_name, experience_by_name):
     """Return a dictionary {module: self-study hours per week}.
 
-    Modules with no input on class hours nor experience are not included.
+    Modules without input on hours or experience are not included.
     """
 
     week_hours_by_module = {}
@@ -244,4 +244,3 @@ def create_study_plan(selected_modules, module_file,
     total_planned = sum(planned_by_module.values())
     print(f"\nTotal planned: {round_half_up(total_planned):.2f} hours")
     print(f"Free hours remaining: {round_half_up(total_free_left):.2f} hours")
-    
