@@ -22,14 +22,14 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 ### 📖 User Stories
 
 ---
-#### US-1 : Display list of the assesment modules
-**As a** student, **I want** to see a numbered list of the five assesment modules of my programm with their ECTS and a short description of each of them, **so that** I can have an overview of the modules of the first semester without looking them up somewhere else. 
+#### US-1 : Display list of the assessment modules
+**As a** student, **I want** to see a numbered list of the five assessment modules of my program with their ECTS and a short description of each of them, **so that** I can have an overview of the modules of the first semester without looking them up somewhere else. 
 
 **Acceptance criteria**
-- The assesment modules list, their ECTS and description are displayed when selecting option 1 in the main menu.
+- The assessment modules list, their ECTS and description are displayed when selecting option 1 in the main menu.
 - Each module is shown on its own line in the format "Name of the module - number of ECTS: description".
 - The displayed list starts at 1 and follows the order in modules.txt.
-- **Given** modules.txt contains the five assesment modules, **when** the list is diplayed, **then** five line are shown.
+- **Given** modules.txt contains the five assessment modules, **when** the list is displayed, **then** five lines are shown.
 - **However, given** a line in modules.txt does not have the format "Name;ECTS;description", **then** this line is skipped with the message "Skipping {nb of line} invalid line(s)” and the other modules are still displayed.
 
 ---
@@ -38,8 +38,8 @@ Study Planner solves the part of the problem where the weekly self-study hours a
 
 **Acceptance criteria**
 - The list of modules with their associated number is displayed to allow the student to know which number should be selected depending on which class is taken, in the format "Name of the module", when selecting option 2 in the main menu.
-- The displayed list starts at 1. and follows the order in module.txt.
-- The programm will ask which module should be added to the personalised selection.
+- The displayed list starts at 1. and follows the order in modules.txt.
+- The program will ask which module should be added to the personalised selection.
 - If the selection is done, the calculation of the overall hours of the selected modules will be displayed. Each line will display one module and its associated overall hours in the format "Name of the module - Number of ECTS: {overall hours to invest for module} hours.".
 - **Given** the module 1 Mathematics_1 which represents 3 ECTS,**when** the module selection consists of Mathematics_1, **then** the overall hours for this module will be displayed, i.e. 90 hours.
 - **However, given** a number is not an option in the list,  **then** the message "Invalid choice. Please select a number from the list." will be displayed and the selecting question will be asked again.
@@ -207,7 +207,7 @@ E.g.:“
 ---
 **Use cases:**
 
-- Show Assessement modules (from modules.txt)
+- Show Assessment modules (from modules.txt)
 - Create personalised selection (choose modules)
 - Generate personalised weekly study plan
 - Save recorded self-study hours (to selfstudy_records.txt)
@@ -223,10 +223,10 @@ Each app must meet the following three criteria in order to be accepted :
 
 ### 1. Interactive App (Console Input)
 The application interacts with the user via the console. Users can:
-- View the assessement modules, their ECTS and a short description
+- View the assessment modules, their ECTS and a short description
 - Select modules that are taken to create a personalised selection
 - Remove a module from this selection
-- Enter the amount of weekly hours of class per module and select their personnal experience
+- Enter the amount of weekly hours of class per module and select their personal experience
 - View how many hours of self-study should be invested per week and per module
 - Enter weekly availability to compare with the amount of self-study that should be invested
 - Generate a personalised weekly study plan
@@ -344,13 +344,13 @@ The program asks for which week the user wants to record self-study hours.
 
 The application reads and writes data using files:
 
-- **Input file:** `modules.txt` — Contains the assessement modules, one item per line in the format `ModuleName; ECTS; Description`.
+- **Input file:** `modules.txt` — Contains the assessment modules, one item per line in the format `ModuleName; ECTS; Description`.
 	- Example:
 		```
 		Mathematics_1; 3; Think logically
 		Statistics_1; 3; Decrypt data, get insights
 		```
-	- The application reads this file at startup to display the assessement modules.
+	- The application reads this file at startup to display the assessment modules.
 
 - **Output file:** `selfstudy_records.txt` — Written after every recorded week (US-8) and read at program start. One line per selected module and one line per recorded week and module.
 	- Example:
@@ -389,7 +389,7 @@ Basel_PT_Team_A/
 ├── marine.py           	# US-1, US-2, US-8
 ├── marcela.py          	# US-5, US-6, US-7
 ├── tahir.py            	# US-3, US-4, US-9
-├── modules.txt         	# assessement modules (input data file)
+├── modules.txt         	# assessment modules (input data file)
 ├── meeting-notes.md    	# our notes, deadlines and objectives for the duration of the project
 └── README.md           	# project description and milestones
 ```
