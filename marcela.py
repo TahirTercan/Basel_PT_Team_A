@@ -53,7 +53,8 @@ def view_self_study(selected_modules, module_file,
         print("No modules selected. Please add modules with option 2.")
         return 0, 0  # return back to main menu
 
-    total_semester = 0  # totals use the exact values, not the rounded values
+    # totals use the exact values, not the rounded values
+    total_semester = 0
     total_week = 0
     counted_modules = 0  # how many modules have complete data
 
@@ -156,8 +157,8 @@ def ask_free_hours(day):
 def enter_free_hours(total_self_study_week):
     """Ask free hours of each day and compare them with the self-study.
 
-    Show the free hours per day and the weekly total, and say if the free
-    time is enough for total_self_study_week (from US-5).
+    Show the free hours per day and the weekly total, and say if the
+    free time is enough for total_self_study_week (from US-5).
     Return a dictionary {day: free hours} for the study plan (US-7).
     """
     free_hours_by_day = {}  # empty dictionary for the free hours/day
@@ -217,7 +218,8 @@ def create_study_plan(selected_modules, module_file,
     for module in need_by_module:
         planned_by_module[module] = 0
 
-    # step 2: go through the week, day by day, and give each module its hours
+    # step 2: go through the week, day by day, 
+    # and give each module its hours.
     print("Weekly study plan:")
     total_free_left = 0
 
