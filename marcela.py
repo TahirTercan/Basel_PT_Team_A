@@ -1,3 +1,5 @@
+import marine
+
 # constants (for all User stories)
 # 1 ECTS = 30 hours of work
 HOURS_PER_ECTS = 30
@@ -24,7 +26,6 @@ def round_half_up(value):
 def self_study_per_semester(module, module_file,
                             class_hours_semester, experience_level):
     """Return self-study hours/module for the semester."""
-    import marine
     # Marine's function: {module: ECTS * 30}
     workload_by_module = marine.hours_per_modules(module_file)
     subject_workload = workload_by_module[module]
