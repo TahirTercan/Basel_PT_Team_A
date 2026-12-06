@@ -149,11 +149,11 @@ Self study hours for Math module (3ECTS) = ((30hrs * 3 ECTS) - class hours per s
 **As a** student, **I want** to keep a weekly record of the hours I actually studied for each of my selected module, **so that** I can see if I am falling behind over the weeks and if so from how much.
 
 **Acceptance criteria**
-- When the option 8 is selected in the main menu, the list of modules from the personalised selection will be displayed.
-- The number of the week and if the self-study is finished for said week will be asked of the student. Only if the studying is done, will the student be able to record how many hours of self-study was done per module for the chosen week.
-- The amount of self-study hours the student should have invested per module per week will be displayed, as well as the previously recorded self-studied hours for the week, allowing the student to compare the two and see if the invested time was sufficient or not.
-- After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised modules selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. In the format:"  
-	Your semester start on:
+- When the option 8 is selected in the main menu and modules are selected, the program displays "Your personalised module selection is: <modules>".
+- The program displays the 14 weeks fo self-study of the semester with their dates (Monday to Sunday, calculated from teh start date the student entered at the first start), as well as the option 0 to exit, and asks for the week number. If the week number is invalid (letters, negqtive, a decimal or a week outside 1-14), the program shows "Invalid week number, please enter a whole number between 1 and 14." and asks again. The program then asks "Are you finished with your self-study for week <week nb>? yes/no". If the answer is "no", the program shows "Come back to record your hours when you are finished with your self-study for week <week nb>." and records nothing. Only with "yes" does it ask, for each selected module, the hours studied.
+- After the recording, for each module the program displays "For <module>, you were supposed to invest X hours of self study and you effectively invested Y hours." (rounded to 2 decimals, round-half-up). If Y is at least X, the program displays "Well done! You have studied enough."; otherwise "Your self-study hours were insufficient. Be careful not to fall behind!". A module without class hours or experience level (US-4) is shown with its recorded hours and the message "No planned hours yet, please complete option 4.".
+- After each recording, the program writes the file selfstudy_records.txt in the project folder, where the personalised module selection, the hours of class per selected module, the experience of the user for each selected modules and the record of self-study hours per week is saved. The date of the Monday of week 1 (format DD.MM.YYYY) is asked only once, at the first start, and is saved at the top of the file; at the next starts it is read from the file. The weeks are written in ascending order, whatever the order in which they were recorded. In the format:"  
+	Your semester starts on:
 	DD.MM.YYYY
 
 	Your selected modules are:  
@@ -188,12 +188,16 @@ E.g.:“
 
 	Week: 1  
 	Mathematics_1: 3.5”.
-- At program start, the file is read and the message “Previous recording successfully loaded.” is displayed, so the student does not have to select the modules again.
+- At program start, the file is read and the message “Previous recording successfully loaded.” is displayed with the modules, class hours and experience of the last session, and the program does not ask for the start date again.
 - If a week is recorded a second time, the new value replaces the old one. There is one value per module and week.
-- **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the student will see that the self study hours that should have been invested for week 1 were 3.53.
+- **Given** the personalised selection of module is Mathematics_1, the student selected intermediate experience and 1.5hours of class per week, **when** the week selected is week 1, the student is all done with the self-study this week and the recorded self-study hours for this module are 2 hours, **then** the program displays "For Mathematics_1, you were supposed to invest 3.53 hours of self study and you effectively invested 2.00 hours." and "Your self-study hours were insufficient. Be careful not to fall behind!".
 - **However, given** no modules were selected, **then** the program will show the error message "No module selected, please add modules with option 2 in the main menu.".
 - **However, given** selfstudy_records.txt does not exist at the start of the program, **then** the message “No previous recording was found. You are starting a new session. Please run through the program until at least option 8 of the main menu to save.” is displayed and the program starts with an empty selection.
 - **However, given** the input for the amount of self-study is more than 168h per week for a module, **then** the message "That's more hours than there are in a week, are you sure you haven't made a typo?" is displayed and the program asks to input the self-study hours again.
+- **However, given** the student enters a negative number, **then** the program shows "Your self-study time cannot be negative." and asks again.
+- **However, given** the student enters letters, an empty value or nan, **then** the program shows "Invalid self-study input. Please enter a number, for example 2.5." and asks again (this needs the nan fix from my last report).
+- **However, given** the student enters a comma as decimal separator (for example 2,5), **then** the value is accepted as 2.5. Values are rounded to 2 decimals.
+- **However, given** the student enters an invalid date at the first start (wrong format, impossible date like 31.02.2026 or a day that is not a Monday), **then** the program shows "Invalid date. Please use the format DD.MM.YYYY." or "This date is not a Monday. Please enter the Monday of the first week." and asks again.
 
 ---
 #### US-9: Export bar chart from beginning of semester until given week
@@ -204,7 +208,7 @@ E.g.:“
 - For each selected module, the chart compares the planned hours (hours per week from US-5 times W) with the hours recorded in US-8 for the weeks 1 to W. A week without a record counts as 0 hours.
 - The chart shows two bars per module, Planned in green and Effective in blue, with the title "Study progress after week W", the module names on the x-axis and "Hours" on the y-axis.
 - The program saves the chart as "progress_week_WW.png" in the project folder (W as two digits, an existing file is replaced) and shows "Chart saved as progress_week_WW.png".
-- **Given** Mathematics_1 and Statistics_1 are selected, Statistics_1 needs 4.80 hours per week and the student recorded 3.0 hours in week 1 and 4.0 hours in week 2 for it, **when** the student enters 2, **then** the file "progress_week_02.png" shows both modules, Statistics_1 with 9.61 h planned and 7.00 h effective, and the program shows "Chart saved as progress_week_02.png".
+- **Given** Mathematics_1 and Statistics_1 are selected, Statistics_1 needs 4.80 hours per week and the student recorded 3.0 hours in week 1 and 4.0 hours in week 2 for it, **when** the student enters 2, **then** the file "progress_week_02.png" shows both modules, Statistics_1 with 9.60 h planned and 7.00 h effective, and the program shows "Chart saved as progress_week_02.png".
 - **However, given** the student enters 0, a week after the last recorded one, or letters, **then** the program shows "Invalid week. Enter a number from 1 to N." and asks again.
 - **However, given** no week is recorded yet, **then** the program shows "No weeks recorded yet." and creates no file.
 - **However, given** no modules are selected, **then** the program shows "No modules selected. Please add modules with option 2." and displays the main menu.
@@ -418,7 +422,7 @@ Basel_PT_Team_A/
 
 ### Use of AI
 
-We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed by the project guidelines: to understand the course slides, to check our user stories and acceptance criteria against the template and the lecturers feedback and to correct our English. The ideas, decisions and examples are our own and we write all code ourselves.
+We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed by the project guidelines: to understand the course slides, to check our user stories and acceptance criteria against the template, the lecturers feedback, to correct our English and to review our code with AI against the guide lines. The ideas, decisions and examples are our own and we write all code ourselves.
 
 ## 👥 Team & Contributions
 
@@ -438,8 +442,7 @@ We used an AI assistant (Claude and ChatGPT) as a sparring partner, as allowed b
 ## 📝 License
 
 This project is provided for **educational use only** as part of the Programming Foundations module.  
-[MIT License](LICENSE)
-
+MIT License
 
 ## 📝 Our assumptions and sources
 

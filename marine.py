@@ -206,8 +206,8 @@ def show_weeks():
 
     print(f"{"Week":<6}{"Dates":<14}")
     print("-"*20)
-    for week, date in semester_weeks.items():
-        print(f"{week:<6}{date:<14}")
+    for week, dates in semester_weeks.items():
+        print(f"{week:<6}{dates:<14}")
     print(f"{0:<6}{"exit":<14}")
 
 
@@ -313,7 +313,7 @@ def show_planned_effective_selfstudy(selected_module,
                   f"{supposed:.2f} hours of self study and you "
                   f"effectively invested {effective:.2f} hours.")
             if supposed <= effective:
-                print(f"Well done! You have studied enough.\n")
+                print("Well done! You have studied enough.\n")
             else:
                 print("Your self-study hours were insufficient. "
                       "Be careful not to fall behind!\n")
